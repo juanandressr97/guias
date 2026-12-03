@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>QR 6</title>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#5A2234;color:#F4E9DA;font-family:Georgia,serif;text-align:center;padding:24px;box-sizing:border-box}h1{font-size:56px;margin:0;color:#C9A96A}p{font-size:20px;margin:0}a{color:#C9A96A}</style></head>
+<body><h1>QR 6</h1><p id="m">Abriendo…</p>
+<script>
+fetch('../destinos.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+  var x = d['6'];
+  if (x && /^https:\/\//.test(x.url)) location.replace(x.url);
+  else document.getElementById('m').textContent = 'Todavía no tiene contenido.';
+}).catch(function () { document.getElementById('m').textContent = 'No se pudo abrir. Revisa tu conexión y vuelve a escanear.'; });
+</script></body></html>
