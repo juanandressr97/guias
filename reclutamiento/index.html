@@ -1,51 +1,198 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cómo reclutamos por Threads · Fit Revolution</title>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5A2234">
+<title>Redes sociales · Fit Revolution Business Club</title>
 <style>
+:root{--vino:#5A2234;--vino2:#7A3348;--oro:#C9A96A;--oro2:#E8D3A4;--crema:#F8EFE3;--tinta:#2B1A20;--suave:#6E5A60;
+--ig1:#F58529;--ig2:#DD2A7B;--ig3:#8134AF;--th:#1F1F24;--ok:#1F8A4C;--mal:#C53050;--med:#C26A00}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.4 -apple-system,Helvetica,Arial,sans-serif;color:#111;background:#fff}
-main{padding:16px 14px 40px;overflow-x:auto}
-h1{font-size:24px;margin:0 0 12px}
-table{border-collapse:separate;border-spacing:6px;width:100%;min-width:900px;table-layout:fixed}
-th{font-size:16px;text-align:left;padding:10px 12px;border-radius:10px;color:#fff}
-th.e{background:none;color:#111;width:13%}
-th.ok{background:#127a3a} th.mal{background:#b3261e} th.med{background:#a15c00}
-td{vertical-align:top;padding:10px 12px;border-radius:10px;background:#f4f4f6}
-td.e{background:none;font-weight:800;font-size:16px;padding-top:12px}
-td.e small{display:block;font-weight:400;color:#666;font-size:12px}
-td.ok{background:#eaf6ee} td.mal{background:#fbecea} td.med{background:#fdf2e3}
-q{quotes:"«" "»"} .c{display:block;margin-top:6px;font-size:13px;color:#444}
-.qr{font-size:13px;color:#444}
+html,body{margin:0}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--tinta);background:var(--crema);-webkit-tap-highlight-color:transparent}
+header{background:linear-gradient(160deg,var(--vino),var(--vino2));color:var(--crema);padding:22px 18px 18px;padding-top:calc(22px + env(safe-area-inset-top))}
+header small{color:var(--oro2);letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:700}
+header h1{margin:4px 0 0;font-family:Georgia,serif;font-size:28px;color:#fff}
+header p{margin:6px 0 0;color:var(--oro2);font-size:14px}
+nav.red{position:sticky;top:0;z-index:5;background:var(--vino);padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+nav.red button{border:0;border-radius:14px;padding:13px 8px;font-size:17px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+nav.red button[data-red=instagram].on{background:linear-gradient(45deg,var(--ig1),var(--ig2),var(--ig3))}
+nav.red button[data-red=threads].on{background:var(--th);outline:2px solid var(--oro)}
+nav.red svg{width:20px;height:20px}
+.sub{display:flex;gap:8px;padding:14px 14px 0}
+.sub button{flex:1;border:2px solid var(--ig2);background:#fff;color:var(--ig2);border-radius:999px;padding:10px;font-size:15px;font-weight:700;cursor:pointer}
+.sub button.on{background:var(--ig2);color:#fff}
+main{padding:6px 14px 60px;max-width:720px;margin:0 auto}
+.panel{display:none}.panel.on{display:block}
+h2{font-family:Georgia,serif;color:var(--vino);font-size:22px;margin:22px 0 8px}
+.intro{color:var(--suave);font-size:15px;margin:4px 0 12px}
+.tarjeta{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 2px 10px rgba(90,34,52,.08);border-left:6px solid var(--c,var(--oro))}
+.tarjeta h3{margin:0 0 6px;font-size:17px;display:flex;gap:10px;align-items:center}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c,var(--oro));color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.meta{font-size:14px;color:var(--suave);margin:0 0 8px}
+details.paso{background:#fff;border-radius:16px;margin:0 0 12px;box-shadow:0 2px 10px rgba(90,34,52,.08);border-left:6px solid var(--c);overflow:hidden}
+details.paso summary{list-style:none;padding:14px 16px;display:flex;gap:10px;align-items:center;font-weight:800;font-size:17px;cursor:pointer}
+details.paso summary::-webkit-details-marker{display:none}
+details.paso summary .obj{display:block;font-weight:500;font-size:13px;color:var(--suave)}
+details.paso summary::after{content:"›";margin-left:auto;font-size:26px;color:var(--c);transition:transform .2s}
+details.paso[open] summary::after{transform:rotate(90deg)}
+.cuerpo{padding:0 16px 16px}
+.msg{position:relative;background:#F3F6FF;border-radius:14px 14px 14px 4px;padding:12px 14px 40px;margin:8px 0;font-size:15.5px;white-space:pre-line}
+.msg .et{display:block;font-size:12px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.copiar{position:absolute;right:8px;bottom:8px;border:0;border-radius:999px;background:var(--c);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;cursor:pointer}
+.ojo{font-size:14px;background:#FFF6E5;border-radius:12px;padding:10px 12px;margin:8px 0;color:#5B3B00}
+ul.reglas{margin:6px 0 0;padding-left:20px}ul.reglas li{margin:0 0 6px}
+.canales{display:grid;gap:8px}
+.canal{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 10px rgba(90,34,52,.08)}
+.canal b{display:block}
+.canal .num{width:30px;height:30px}
+.c1{--c:#2B6CB0}.c2{--c:#6B46C1}.c3{--c:#C26A00}.c4{--c:#1F8A4C}.c5{--c:#C53050}.c6{--c:#5A2234}
+.thread{font-size:15.5px;background:#fff;border-radius:14px;padding:12px 14px;border:1px solid #eee}
+.stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.stats span{background:#E9F6EE;color:var(--ok);font-weight:700;font-size:13px;border-radius:999px;padding:4px 10px}
+.stats.mal span{background:#FBECEA;color:var(--mal)}.stats.med span{background:#FDF2E3;color:var(--med)}
+details.viejo{margin:6px 0 0}details.viejo summary{cursor:pointer;color:var(--suave);font-size:14px;font-weight:700}
+.falta{border:2px dashed var(--ig2);background:#FFF0F6;border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.falta b{color:var(--ig2)}
+.pregunta{display:flex;gap:12px;align-items:flex-start}
+.pregunta .num{width:34px;height:34px;font-size:16px}
+.pregunta p{margin:2px 0 0;color:var(--suave);font-size:14.5px}
+footer{color:var(--suave);font-size:12.5px;text-align:center;padding:10px 16px 30px}
+</style></head>
+<body>
+<header>
+  <small>Fit Revolution Business Club</small>
+  <h1>Redes sociales</h1>
+  <p>Qué publicamos y cómo prospectamos en cada red</p>
+</header>
 
-h2.t{font-size:20px;margin:22px 0 6px}
-.paso{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
-.m{background:#eaf6ee;border-radius:12px;padding:12px 14px}
-.d{padding:4px 4px}
-.d ol{margin:0;padding-left:0;list-style:none}
-.d li{margin:0 0 7px;display:flex;gap:8px}
-.k{flex:none;width:22px;height:22px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.p1{background:#d9ecff}.p2{background:#ffe6c7}.p3{background:#e6dcff}.p4{background:#d6f5e3}.p5{background:#ffd6dc}
-.k.p1{background:#2b6cb0}.k.p2{background:#c26a00}.k.p3{background:#6b46c1}.k.p4{background:#1f8a4c}.k.p5{background:#c53050}
-mark{border-radius:4px;padding:0 2px}
-.qr2{border:2px dashed #bbb;border-radius:12px;padding:10px 14px;font-size:15px}
+<nav class="red" aria-label="Red social">
+  <button data-red="instagram" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</button>
+  <button data-red="threads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16.5 11.2c-.3-3-2.3-4.3-4.6-4.3-2.7 0-4.5 1.9-4.5 5.1s1.8 5.1 4.6 5.1c2.4 0 4.2-1.4 4.2-3.5 0-2.2-2-3.1-4-3-2 .1-3 1.1-2.9 2.3.1 1.2 1.3 1.8 2.5 1.7 2.3-.2 3.3-2.3 3.3-5.6"/><path d="M19.5 8C18.3 4.6 15.6 3 12 3 6.9 3 4 6.4 4 12s2.9 9 8 9c3.9 0 6.9-2 7.7-5"/></svg>Threads</button>
+</nav>
 
-.card{border:1px solid #e3e3e8;border-radius:16px;overflow:hidden;margin:0 0 10px}
-.fila{display:grid;grid-template-columns:3fr 2fr;border-top:1px solid #eee}
-.fila:first-child{border-top:none}
-.frag{padding:12px 16px;border-left:5px solid var(--c);background:#fafafa;font-size:15px}
-.exp{padding:12px 16px;display:flex;gap:10px;align-items:flex-start;font-size:15px}
-.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
-.c1{--c:#2b6cb0}.c2{--c:#6b46c1}.c3{--c:#c26a00}.c4{--c:#1f8a4c}
-.exp small{display:block;color:#666;font-size:13px;margin-top:2px}
-</style></head><body><main>
-<h1>Cómo reclutamos por Threads</h1><h2 class="t">1 · Atraer: qué funciona y qué no</h2>
-<table>
-<tr><th class="e"></th><th class="ok">✅ HOY · cuidarse + suplementos</th><th class="mal">❌ Segundo ingreso · sep–oct</th><th class="med">⚠️ Plataforma · abr–ago</th></tr>
+<!-- ================= INSTAGRAM ================= -->
+<section id="instagram" class="panel on">
+  <div class="sub" role="tablist">
+    <button data-sub="publicaciones" class="on">Publicaciones</button>
+    <button data-sub="historias">Historias</button>
+  </div>
+  <main>
+    <div id="publicaciones" class="panel on">
+      <h2>Publicaciones</h2>
+      <p class="intro">Lo que vive en el perfil y atrae a gente nueva.</p>
+      <div class="tarjeta c6">
+        <h3>Receta para contenido de venta directa</h3>
+        <ul class="reglas">
+          <li><b>Promesa</b> · resultado concreto + plazo + lo que tiene que hacer la persona</li>
+          <li><b>Mecanismo</b> · por qué funciona y qué hacemos distinto</li>
+          <li><b>Prueba</b> · a mucha gente ya le pasó</li>
+          <li><b>Invitación</b> · el paso que queremos que dé</li>
+        </ul>
+      </div>
+      <div class="falta"><b>Falta definir</b><br>La estrategia y los formatos de publicaciones (reels, carruseles, frecuencia, temas). Cuando los definamos, esta sección se llena sola con lo vigente.</div>
+    </div>
 
-<tr><td class="e">1 Atraer<small>el thread</small></td>
-<td class="ok"><q>Alguien que le guste entrenar y cuidarse, quisiera representar mi marca de suplementos y ganar 50% de comisión?</q><span class="c"><b>22.000 vistas · 174 likes · 73 comentarios</b> el primer día</span></td>
-<td class="mal"><q>Busco 1 instructor/instructora de yoga que quiera aumentar sus ganancias de este mes, sin dar más clases y con los clientes que ya tiene. Es algo que yo llevo meses haciendo y todavía no veo a casi ningún coach hacerlo. (Aplica para Estados Unidos, Puerto Rico, República Dominicana, Panamá, Ecuador, España o México)</q><span class="c"><b>1.190 vistas · 4 likes · 7 comentarios</b> (27/9, el mejor de este ángulo)</span></td>
-<td class="med"><q>Busco 1 instructor/instructora de yoga que quiera trabajar online en mi plataforma de entrenamiento. (Aplica para Estados Unidos, Puerto Rico, República Dominicana, Panamá, Ecuador, España y México)</q><span class="c"><b>5.357 vistas · 58 likes · 42 comentarios</b></span></td></tr>
+    <div id="historias" class="panel">
+      <h2>Historias</h2>
+      <p class="intro">Cuatro preguntas que guían lo que compartimos cada día. Textos largos, en tono de confesión, que no se sientan como venta.</p>
+      <div class="tarjeta c1"><div class="pregunta"><span class="num">1</span><div><b>¿Hacia dónde voy?</b><p>Comparte tu visión.</p></div></div></div>
+      <div class="tarjeta c2"><div class="pregunta"><span class="num">2</span><div><b>¿Qué estoy haciendo para llegar?</b><p>Comparte tu proceso.</p></div></div></div>
+      <div class="tarjeta c3"><div class="pregunta"><span class="num">3</span><div><b>¿Por qué construir conmigo?</b><p>Comparte tu valor, tu conocimiento y tu sistema.</p></div></div></div>
+      <div class="tarjeta c4"><div class="pregunta"><span class="num">4</span><div><b>¿Cómo puedo formar parte?</b><p>Invita a tomar acción.</p></div></div></div>
+      <div class="falta"><b>Falta definir</b><br>Formatos de historias (encuestas, cajas de preguntas, cuántas al día). Cuando los definamos, se agregan aquí.</div>
+    </div>
+  </main>
+</section>
 
-</table>
-<h2 class="t">2 · Abrir: el primer DM</h2><div class="card"><div class="fila c1"><div class="frag">Hola, [nombre]! Soy Juan 🙌🏼 Vi que comentaste en mi thread de suplementos.</div><div class="exp"><span class="num">1</span><span><b>Saludo y presentación</b><small>Siempre con su nombre de pila</small></span></div></div><div class="fila c2"><div class="frag">Soy fundador de Fit Revolution Business Club, un equipo de personas del mundo fitness y wellness que convertimos nuestro estilo de vida en una oportunidad de crecimiento.</div><div class="exp"><span class="num">2</span><span><b>Quiénes somos</b></span></div></div><div class="fila c3"><div class="frag">Compartimos nuestra rutina de bienestar y generamos ingresos recomendando y vendiendo los suplementos que usamos para cuidarnos.</div><div class="exp"><span class="num">3</span><span><b>Qué hacemos</b></span></div></div><div class="fila c4"><div class="frag">Desde dónde me escribes?</div><div class="exp"><span class="num">4</span><span><b>Pregunta para el siguiente paso</b><small>Si no operamos en su país, termina aquí</small></span></div></div></div><h2 class="t">3 · Calificar</h2><div class="card"><div class="fila c1"><div class="frag">Buenísimo! Te cuento un poquito más: trabajamos con personas que quieran desarrollar su propio negocio, con ganancias por ventas y el acompañamiento de nuestro equipo.</div><div class="exp"><span class="num">1</span><span><b>Contamos más y ya filtramos</b><small>Decimos con quién trabajamos: gente que quiere su propio negocio. Quien busca empleo o sueldo fijo se queda fuera aquí</small></span></div></div><div class="fila c2"><div class="frag">A qué te dedicas actualmente y qué te llamó la atención de la propuesta?</div><div class="exp"><span class="num">2</span><span><b>Una pregunta para filtrar</b><small>Qué hace y por qué le interesa la propuesta</small></span></div></div></div><h2 class="t">4 · Invitar a la llamada</h2><div class="card"><div class="fila c1"><div class="frag">Nuestra propuesta combina suplementación, una plataforma de entrenamiento virtual y acompañamiento para desarrollar tu negocio.</div><div class="exp"><span class="num">1</span><span><b>La propuesta completa</b><small>En una frase</small></span></div></div><div class="fila c2"><div class="frag">La linea de suplementación con la que trabajamos se llama Nutriplus, es una linea europea de excelente calidad.</div><div class="exp"><span class="num">2</span><span><b>La marca</b><small>Y por qué confiar en ella</small></span></div></div><div class="fila c3"><div class="frag">Te cuento mejor todos los detalles en una llamada corta.</div><div class="exp"><span class="num">3</span><span><b>El siguiente paso</b></span></div></div><div class="fila c4"><div class="frag">Prefieres que lo conversemos hoy o te queda mejor mañana?</div><div class="exp"><span class="num">4</span><span><b>Dos opciones, no sí o no</b></span></div></div></div><h2 class="t">5 · Presentación y cierre: en la llamada</h2><p class="qr2">📞 La presentación y el cierre se hacen en la llamada. El guion está en su propio QR.</p></main></body></html>
+<!-- ================= THREADS ================= -->
+<section id="threads" class="panel">
+  <main>
+    <h2>Prospección por Threads</h2>
+    <p class="intro">Del thread al registro. Toca cada paso para ver el mensaje y copiarlo.</p>
+
+    <h2>1 · Atraer</h2>
+    <div class="tarjeta c4">
+      <h3>✅ El thread que funciona</h3>
+      <div class="thread">Alguien que le guste entrenar y cuidarse, quisiera representar mi marca de suplementos y ganar 50% de comisión?</div>
+      <div class="stats"><span>22.000 vistas</span><span>174 likes</span><span>73 comentarios</span><span>el primer día</span></div>
+      <p class="meta" style="margin-top:8px">Contactamos a quien comenta y también a quien da like.</p>
+      <details class="viejo"><summary>Lo que no funcionó</summary>
+        <p class="meta" style="margin-top:8px"><b>Segundo ingreso (sep–oct)</b> · instructor de yoga que quiera aumentar sus ganancias sin dar más clases</p>
+        <div class="stats mal"><span>1.190 vistas</span><span>4 likes</span><span>7 comentarios</span></div>
+        <p class="meta" style="margin-top:8px"><b>Plataforma (abr–ago)</b> · instructor de yoga para trabajar online en la plataforma</p>
+        <div class="stats med"><span>5.357 vistas</span><span>58 likes</span><span>42 comentarios</span></div>
+      </details>
+    </div>
+
+    <h2>2 · Por dónde escribir</h2>
+    <div class="canales">
+      <div class="canal c1"><span class="num">1</span><div><b>Instagram, primero</b>Si tiene el Instagram vinculado, le escribimos ahí y ya no hace falta Threads ni comentario.</div></div>
+      <div class="canal c2"><span class="num">2</span><div><b>DM de Threads</b>Para quien no tiene Instagram vinculado. Máximo 25 DMs al día por cuenta.</div></div>
+      <div class="canal c3"><span class="num">3</span><div><b>Comentario público</b>Si ya pasamos los 25 DMs, dejamos un comentario para que nos escriban. Quien no escriba se contacta cuando haya DMs libres.</div></div>
+    </div>
+
+    <h2>3 · La conversación</h2>
+    <p class="intro">Nunca avanzamos sin su respuesta. A quien responde le contestamos en menos de 2 minutos.</p>
+
+    <details class="paso c1" open><summary><span class="num">1</span><span>Apertura<span class="obj">Para saber de qué país es</span></span></summary><div class="cuerpo">
+      <div class="msg"><span class="et">Mensaje</span>Hola, {nombre}! Soy Juan 🙌🏼 Vi que comentaste en mi thread de suplementos.
+
+Soy fundador de Fit Revolution Business Club, un equipo de personas del mundo fitness y wellness que convertimos nuestro estilo de vida en una oportunidad de crecimiento. Compartimos nuestra rutina de bienestar y generamos ingresos recomendando y vendiendo los suplementos que usamos para cuidarnos.
+
+Desde dónde me escribes?<button class="copiar">Copiar</button></div>
+      <div class="ojo">Si dio like en vez de comentar, cambia a «Vi que diste like a mi thread de suplementos». Si su país no está en los que trabajamos, termina aquí.</div>
+    </div></details>
+
+    <details class="paso c2"><summary><span class="num">2</span><span>Cualificación<span class="obj">Contar la comisión y saber si tiene experiencia</span></span></summary><div class="cuerpo">
+      <div class="msg"><span class="et">Mensaje</span>Buenísimo 🙌🏼 La línea de suplementación con la que trabajamos se llama Nutriplus y tiene entre un 30 y un 50% de comisión en cada venta, y dentro del equipo te acompañamos para que vendas cada vez más y puedas generar mayores comisiones. Has trabajado antes con alguna línea de suplementación?<button class="copiar">Copiar</button></div>
+      <div class="ojo">El porcentaje cambia según su país. No hace falta experiencia: en el equipo enseñamos y acompañamos. Si no queda claro si tiene experiencia, se le pregunta a Juan.</div>
+    </div></details>
+
+    <details class="paso c3"><summary><span class="num">3</span><span>Cierre<span class="obj">Registro, kit e inversión de su país, y agendar la llamada</span></span></summary><div class="cuerpo">
+      <div class="msg"><span class="et">Sin experiencia</span>Cero problema 🙌🏼 La línea con la que trabajamos se llama Nutriplus y deja entre un 30 y un 50% de comisión en cada venta. Aunque estés empezando y no tengas experiencia con suplementos, dentro del equipo te enseñamos todo para vender más y ganar más comisiones, y eso le suma mucho a tu contenido fitness. Y algo que está buenísimo es que puedes vender en cualquier país donde está la marca, incluyendo Estados Unidos, así que puedes ganar tus comisiones en dólares.
+
+Para empezar hacemos tu registro y armamos un kit con los suplementos que te interesen y quieras probar. {inversión de su país}, y con eso ya tienes tu cuenta activa para empezar a generar comisiones y los productos para probarlos y empezar a recomendarlos. Tienes un tiempo para hablar hoy? Te ayudo a armar tu kit y hacer tu registro.<button class="copiar">Copiar</button></div>
+      <div class="msg"><span class="et">Con experiencia · mensaje 1</span>Maravilloso, entonces ya sabes cómo funcionan las comisiones por suplementos 🙌🏼 Algo que me encanta de nuestra línea es que también tienes la opción de ganar comisiones grupales, no solo por tus ventas. Al hacerte embajador puedes invitar a otras personas a ser embajadores de la marca, y también recibes comisiones por lo que venden ellos. Es una excelente manera de escalar.<button class="copiar">Copiar</button></div>
+      <div class="msg"><span class="et">Con experiencia · mensaje 2</span>Para empezar hacemos tu registro y armamos un kit con los suplementos que te interesen y quieras probar. {inversión de su país}, y con eso ya tienes tu cuenta activa para empezar a generar comisiones y los productos para probarlos y empezar a recomendarlos. Tienes un tiempo para hablar hoy? Te ayudo a armar tu kit y hacer tu registro.<button class="copiar">Copiar</button></div>
+      <div class="ojo">Con experiencia salen dos mensajes seguidos: este y justo después el mismo cierre de «sin experiencia». Nadie recibe llamada sin saber la inversión.</div>
+    </div></details>
+
+    <details class="paso c4"><summary><span class="num">4</span><span>Llamada con Juan o Lore<span class="obj">Registro y primer pedido</span></span></summary><div class="cuerpo">
+      <p class="meta">El registro se hace en la llamada, nunca antes del cierre.</p>
+    </div></details>
+
+    <details class="paso c5"><summary><span class="num">↺</span><span>Seguimiento<span class="obj">Al día siguiente si no respondió</span></span></summary><div class="cuerpo">
+      <div class="msg"><span class="et">Mensaje</span>Hola {nombre}! Cómo estás? 🙌🏼 Te sigue interesando representar nuestra línea de suplementación?<button class="copiar">Copiar</button></div>
+      <div class="ojo">Sale al día siguiente de nuestro último mensaje, por el mismo canal de la conversación. Sin nombre verificado, va sin nombre.</div>
+    </div></details>
+
+    <details class="paso c6"><summary><span class="num">✕</span><span>Despedida<span class="obj">Si dice que no</span></span></summary><div class="cuerpo">
+      <div class="msg"><span class="et">Mensaje</span>Perfecto, gracias por contarme 🙌🏼 Si más adelante te interesa, aquí estoy para ayudarte.<button class="copiar">Copiar</button></div>
+    </div></details>
+
+    <h2>4 · Cómo escribimos</h2>
+    <div class="tarjeta c6"><ul class="reglas">
+      <li>Nada formal. Natural, aunque no sea perfecto.</li>
+      <li>No repetimos su nombre, y nunca entre comas.</li>
+      <li>Cada mensaje le da un motivo para responder.</li>
+      <li>Hablamos de lo que puede llegar a ser, nunca en negativo.</li>
+      <li>No hablamos de construir equipo al cualificar.</li>
+      <li>Todo por texto, sin notas de voz.</li>
+    </ul></div>
+  </main>
+</section>
+
+<footer>Se actualiza sola cada vez que cambia la estrategia.</footer>
+
+<script>
+function activar(sel,attr,val){document.querySelectorAll(sel).forEach(function(b){b.classList.toggle('on',b.getAttribute(attr)===val)})}
+function red(r,guardar){activar('nav.red button','data-red',r);['instagram','threads'].forEach(function(id){document.getElementById(id).classList.toggle('on',id===r)});if(guardar!==false)history.replaceState(null,'','#'+r);window.scrollTo({top:0})}
+function sub(s){activar('.sub button','data-sub',s);['publicaciones','historias'].forEach(function(id){document.getElementById(id).classList.toggle('on',id===s)});history.replaceState(null,'','#'+s)}
+document.querySelectorAll('nav.red button').forEach(function(b){b.onclick=function(){red(b.dataset.red)}});
+document.querySelectorAll('.sub button').forEach(function(b){b.onclick=function(){sub(b.dataset.sub)}});
+document.querySelectorAll('.copiar').forEach(function(b){b.onclick=function(){var t=b.parentNode.cloneNode(true);t.querySelectorAll('.et,.copiar').forEach(function(x){x.remove()});var s=t.textContent.trim();(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}).catch(function(){b.textContent='No se pudo'})}});
+var h=location.hash.slice(1);
+if(h==='threads')red('threads',false);else if(h==='historias'){sub('historias')}
+</script>
+</body></html>
