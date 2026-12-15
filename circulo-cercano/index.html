@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5A2234">
+<title>Círculo cercano · Fit Revolution Business Club</title>
+<style>
+:root{--vino:#5A2234;--vino2:#7A3348;--oro:#C9A96A;--oro2:#E8D3A4;--crema:#F8EFE3;--tinta:#2B1A20;--suave:#6E5A60;--ok:#1F8A4C}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--tinta);background:var(--crema);-webkit-tap-highlight-color:transparent;overflow-x:clip}
+header{background:linear-gradient(160deg,var(--vino),var(--vino2));color:var(--crema);padding:22px 18px 18px;padding-top:calc(22px + env(safe-area-inset-top))}
+header small{color:var(--oro2);font-size:13px;font-weight:700}
+header h1{margin:4px 0 0;font-family:Georgia,serif;font-size:30px;color:#fff;line-height:1.1}
+header p{margin:6px 0 0;color:var(--oro2);font-size:15px}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.plan button{border:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;padding:10px 8px;text-align:left;font-size:13.5px;line-height:1.25;cursor:pointer}
+.plan b{display:block;color:var(--oro);font-size:18px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--vino);padding:10px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+nav.tabs button{border:0;border-radius:14px;padding:13px 6px;font-size:16px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;min-height:48px}
+nav.tabs button.on{background:var(--oro);color:var(--vino)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+main{padding:6px 14px 60px;max-width:720px;margin:0 auto}
+.panel{display:none}.panel.on{display:block}
+h2{font-family:Georgia,serif;color:var(--vino);font-size:23px;margin:22px 0 8px;line-height:1.15}
+.intro{color:var(--suave);font-size:15.5px;margin:4px 0 12px}
+.slide{display:block;width:100%;border-radius:14px;box-shadow:0 4px 16px rgba(90,34,52,.15);margin:8px 0 6px;background:#fff}
+.pie{font-size:13px;color:var(--suave);text-align:center;margin:0 0 14px}
+.tarjeta{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 2px 10px rgba(90,34,52,.08);border-left:6px solid var(--c,var(--oro))}
+.tarjeta h3{margin:0 0 4px;font-size:17px;display:flex;gap:10px;align-items:center}
+.tarjeta p{margin:0;color:var(--suave);font-size:15px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c,var(--oro));color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.c1{--c:#5A2234}.c2{--c:#B0813A}.c3{--c:#C9A96A}.c4{--c:#1F8A4C}.c5{--c:#2B6CB0}
+.ojo{font-size:15px;background:#FFF6E5;border-radius:12px;padding:12px 14px;margin:10px 0;color:#5B3B00}
+.circulos{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;margin:8px 0 14px}
+.diana{position:relative;width:150px;height:150px}
+.diana button{position:absolute;border:0;border-radius:50%;cursor:pointer;font-weight:800;font-size:12px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px}
+.diana .l{inset:0;background:#F1E4D2;color:var(--suave)}
+.diana .i{inset:24px;background:#E2CBA4;color:#7A4E10}
+.diana .c{inset:50px;background:var(--vino);color:#fff;align-items:center;padding:0;font-size:13px}
+.diana button.on{box-shadow:0 0 0 3px var(--oro)}
+#circulo-txt b{display:block;font-size:17px;color:var(--vino)}
+#circulo-txt p{margin:4px 0 0;color:var(--suave);font-size:15px}
+.letra{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 2px 10px rgba(90,34,52,.08)}
+.letra header{all:unset;display:flex;gap:12px;align-items:center}
+.letra .L{flex:none;width:46px;height:46px;border-radius:12px;background:var(--vino);color:var(--oro);font:700 28px Georgia,serif;display:flex;align-items:center;justify-content:center}
+.letra b{font-size:18px}
+.letra .ej{margin:2px 0 0;color:var(--suave);font-size:14.5px}
+.nombres{display:grid;gap:6px;margin-top:10px}
+.nombres input{width:100%;font-size:16px;border:1.5px solid #E6D6C0;border-radius:10px;padding:10px 12px;background:#FFFCF7;color:var(--tinta)}
+.contador{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--vino);color:#fff;border-radius:14px;padding:12px 14px;margin:4px 0 14px;font-weight:700}
+.contador .barra{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.contador .barra i{display:block;height:100%;width:0;background:var(--oro);transition:width .3s}
+.btn{border:0;border-radius:999px;background:var(--vino);color:#fff;font-size:15px;font-weight:700;padding:12px 18px;cursor:pointer;min-height:44px}
+.btn.sec{background:#fff;color:var(--vino);border:2px solid var(--vino)}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.msg{position:relative;background:#F3F6FF;border-radius:14px 14px 14px 4px;padding:12px 14px 46px;margin:8px 0;font-size:15.5px}
+.msg .et{display:block;font-size:12px;font-weight:700;color:var(--c);margin-bottom:4px}
+.copiar{position:absolute;right:8px;bottom:8px;border:0;border-radius:999px;background:var(--c);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;cursor:pointer}
+.nota{font-size:14px;color:var(--suave);margin:4px 0 0}
+.nota i{color:var(--vino)}
+.reparto{display:grid;gap:8px}
+.reparto div{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 10px rgba(90,34,52,.08)}
+.reparto span{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--c);color:#fff}
+footer{color:var(--suave);font-size:13px;text-align:center;padding:10px 16px 30px}
+@media(max-width:380px){.circulos{grid-template-columns:1fr;justify-items:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header>
+  <small>Fit Revolution Business Club</small>
+  <h1>Círculo cercano</h1>
+  <p>Tu primer objetivo: la gente que ya confía en ti</p>
+  <div class="plan">
+    <button data-ir="porque"><b>1</b>Entiende por qué empiezas aquí</button>
+    <button data-ir="lista"><b>2</b>Escribe tu lista FRANC</button>
+    <button data-ir="invitar"><b>3</b>Invítalos a tu Launch Party</button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <button data-tab="porque" class="on">Por qué</button>
+  <button data-tab="lista">Tu lista</button>
+  <button data-tab="invitar">Invitar</button>
+</nav>
+
+<main>
+<!-- ============ POR QUÉ ============ -->
+<section id="porque" class="panel on">
+  <h2>Empieza por el centro</h2>
+  <p class="intro">Tienes 3 círculos de personas. Se trabaja de adentro hacia afuera. Toca cada círculo.</p>
+  <div class="circulos">
+    <div class="diana">
+      <button class="l" data-c="l">Lejana</button>
+      <button class="i" data-c="i">Intermedia</button>
+      <button class="c on" data-c="c">Cercano</button>
+    </div>
+    <div id="circulo-txt" aria-live="polite"></div>
+  </div>
+
+  <h2>¿Por qué primero el cercano?</h2>
+  <div class="tarjeta c1"><h3><span class="num">1</span>Ya confían en ti</h3><p>Te conocen y saben lo que haces. No tienes que convencer a nadie de quién eres.</p></div>
+  <div class="tarjeta c2"><h3><span class="num">2</span>Te dicen que sí más fácil</h3><p>Una invitación de alguien querido se acepta mucho más rápido que la de un desconocido.</p></div>
+  <div class="tarjeta c3"><h3><span class="num">3</span>Son quienes van a tu Launch Party</h3><p>De aquí salen tus invitadas a la clase y tus primeras ventas del mes.</p></div>
+
+  <div class="ojo"><b>Antes de invitar:</b> toma tus suplementos cada día y graba tu unboxing. No puedes recomendar lo que no usas. Compártelo en tus redes, en tus estados y en persona con tu círculo cercano.</div>
+
+  <img class="slide" src="img/circulos.jpg" alt="Diapositiva: tus 3 círculos de audiencia, empieza por el centro" loading="lazy">
+  <p class="pie">La diapositiva de la clase «Tus primeros 30 días»</p>
+
+  <div class="acciones"><button class="btn" data-ir="lista">Siguiente: escribe tu lista →</button></div>
+</section>
+
+<!-- ============ LISTA FRANC ============ -->
+<section id="lista" class="panel">
+  <h2>Tu lista FRANC</h2>
+  <p class="intro">Son 5 grupos de personas de confianza. Escribe de 2 a 5 nombres en cada uno. Estas son las personas que vas a invitar a tu Launch Party.</p>
+
+  <div class="contador"><span id="cuenta">0 de 10 nombres</span><span class="barra"><i id="barra"></i></span></div>
+  <div id="letras"></div>
+  <p class="nota">Tus nombres se guardan solo en este teléfono. Nadie más los ve.</p>
+  <div class="acciones">
+    <button class="btn" id="copiar-lista">Copiar mi lista</button>
+    <button class="btn sec" id="borrar-lista">Empezar de nuevo</button>
+  </div>
+
+  <img class="slide" src="img/lista-franc.jpg" alt="Diapositiva: tu lista FRANC, de 2 a 5 personas por grupo" loading="lazy">
+  <p class="pie">La diapositiva de la clase «Tus primeros 30 días»</p>
+
+  <div class="acciones"><button class="btn" data-ir="invitar">Siguiente: cómo invitar →</button></div>
+</section>
+
+<!-- ============ INVITAR ============ -->
+<section id="invitar" class="panel">
+  <h2>Tu Launch Party</h2>
+  <p class="intro">Una clase online de 30 minutos para tu círculo cercano.</p>
+  <div class="reparto">
+    <div class="c1"><span>Tú eliges</span>El tema. Por ejemplo: cómo no subir de peso en las fiestas.</div>
+    <div class="c4"><span>Nosotros</span>Damos la clase por ti, 100% online, y hacemos el flyer.</div>
+    <div class="c2"><span>Tú haces</span>Invitas a tu lista FRANC y a quien interactúe con tu contenido.</div>
+  </div>
+  <p class="nota">¿Te animas a algo en persona? Puedes hacer además un café en tu casa. El online lo hacemos igual.</p>
+
+  <h2>Primero conversas, después el flyer</h2>
+  <p class="intro">Nunca mandes el flyer, el enlace y una explicación larga juntos.</p>
+
+  <div class="tarjeta c1"><h3><span class="num">1</span>Saluda</h3>
+    <div class="msg"><span class="et">Mensaje</span>Hola [nombre], ¿cómo has estado?<button class="copiar">Copiar</button></div>
+    <p class="nota"><i>Espera su respuesta y conversa.</i></p></div>
+  <div class="tarjeta c2"><h3><span class="num">2</span>Invita</h3>
+    <div class="msg"><span class="et">Mensaje</span>Una amiga experta va a dar una clase privada de [tema] y pensé en ti. Es gratis y solo por invitación. ¿Quieres venir conmigo?<button class="copiar">Copiar</button></div></div>
+  <div class="tarjeta c4"><h3><span class="num">3</span>Si dice que sí</h3>
+    <div class="msg"><span class="et">Mensaje</span>¡Qué bueno! Te aparto tu lugar.<button class="copiar">Copiar</button></div>
+    <p class="nota"><i>Ahora le mandas el flyer.</i></p></div>
+  <div class="tarjeta c5"><h3><span class="num">4</span>Recuérdale</h3><p>24 h antes, el enlace de Zoom. 2 h antes, un recordatorio.</p></div>
+
+  <div class="ojo"><b>Invita también</b> a quien le dé like, comente o te pregunte por tus suplementos: ya mostró interés.</div>
+
+  <img class="slide" src="img/como-invitar.jpg" alt="Diapositiva: cómo invitar, primero conversas, después el flyer" loading="lazy">
+  <p class="pie">La diapositiva de la clase «Tus primeros 30 días»</p>
+</section>
+</main>
+
+<footer>Se actualiza sola cada vez que cambia la estrategia.</footer>
+
+<script>
+{
+const CIRC={c:["Círculo cercano · tu primer objetivo","Personas que ya te conocen, saben lo que haces y confían en ti."],
+i:["Audiencia intermedia","Conocidos y gente que le da like, comenta o te pregunta por tu contenido. No te tienen tanta confianza aún."],
+l:["Audiencia lejana","No te conocen, no saben lo que haces y no confían en ti. Llegan después."]};
+const LETRAS=[["F","Familia","Hermanas, primas, tías, tu mamá."],["R","Referidas","Quien te hace las uñas, tu peluquera, tu entrenadora."],["A","Amigas","Con las que sales a comer o a tomar un café."],["N","Networking","Gente del gym, la iglesia, el club, el colegio de tus hijos."],["C","Colegas","Compañeras de trabajo, de ahora o de antes."]];
+const KEY="qr5-lista-franc";
+const TABS=["porque","lista","invitar"];
+let datos={};
+try{datos=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){datos={}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function circulo(k){
+  document.querySelectorAll(".diana button").forEach(b=>b.classList.toggle("on",b.dataset.c===k));
+  const t=document.getElementById("circulo-txt");t.innerHTML="<b></b><p></p>";
+  t.querySelector("b").textContent=CIRC[k][0];t.querySelector("p").textContent=CIRC[k][1];
+}
+document.querySelectorAll(".diana button").forEach(b=>b.onclick=e=>{e.stopPropagation();circulo(b.dataset.c)});
+circulo("c");
+
+document.getElementById("letras").innerHTML=LETRAS.map(([L,n,ej])=>
+  '<div class="letra"><header><span class="L">'+L+'</span><span><b>'+n+'</b><p class="ej">'+ej+'</p></span></header><div class="nombres">'+
+  [0,1,2,3,4].map(i=>'<input id="n-'+L+'-'+i+'" data-l="'+L+'" data-i="'+i+'" autocomplete="off" placeholder="Nombre '+(i+1)+(i<2?'':' (opcional)')+'" aria-label="'+n+', nombre '+(i+1)+'">').join("")+
+  '</div></div>').join("");
+document.querySelectorAll(".nombres input").forEach(inp=>{
+  const v=(datos[inp.dataset.l]||[])[inp.dataset.i];if(v)inp.value=v;
+  inp.oninput=()=>{const a=datos[inp.dataset.l]=datos[inp.dataset.l]||[];a[inp.dataset.i]=inp.value;guardar();contar()};
+});
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(datos))}catch(e){}}
+function contar(){
+  let n=0,grupos=0;LETRAS.forEach(([L])=>{const k=(datos[L]||[]).filter(x=>x&&x.trim()).length;n+=k;if(k>=2)grupos++});
+  document.getElementById("cuenta").textContent=n+" nombres · "+grupos+" de 5 grupos listos";
+  document.getElementById("barra").style.width=(grupos/5*100)+"%";
+}
+contar();
+function avisar(b,t,orig){b.textContent=t;setTimeout(()=>{b.textContent=orig},1600)}
+document.getElementById("copiar-lista").onclick=e=>{
+  const b=e.currentTarget;
+  const txt="Mi lista FRANC\n"+LETRAS.map(([L,n])=>L+" · "+n+": "+((datos[L]||[]).filter(x=>x&&x.trim()).join(", ")||"—")).join("\n");
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>avisar(b,"Copiada ✓","Copiar mi lista")).catch(()=>avisar(b,"No se pudo copiar","Copiar mi lista"));
+};
+let confirmar=false;
+document.getElementById("borrar-lista").onclick=e=>{
+  const b=e.currentTarget;
+  if(!confirmar){confirmar=true;b.textContent="Toca otra vez para borrar";setTimeout(()=>{confirmar=false;b.textContent="Empezar de nuevo"},3000);return}
+  datos={};guardar();document.querySelectorAll(".nombres input").forEach(i=>i.value="");contar();confirmar=false;b.textContent="Empezar de nuevo";
+};
+
+document.querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{
+  const t=b.parentNode.cloneNode(true);t.querySelectorAll(".et,.copiar").forEach(x=>x.remove());
+  (navigator.clipboard?navigator.clipboard.writeText(t.textContent.trim()):Promise.reject()).then(()=>avisar(b,"Copiado ✓","Copiar")).catch(()=>avisar(b,"No se pudo","Copiar"));
+});
+
+function tab(t,mover){
+  if(!TABS.includes(t))t="porque";
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  TABS.forEach(id=>document.getElementById(id).classList.toggle("on",id===t));
+  if(mover!==false){history.replaceState(null,"","#"+t);document.querySelector("nav.tabs").scrollIntoView({block:"start"})}
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>tab(b.dataset.ir));
+window.addEventListener("hashchange",()=>tab(location.hash.slice(1),false));
+tab(location.hash.slice(1),false);
+}
+</script>
+</body></html>
