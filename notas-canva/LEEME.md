@@ -1,9 +1,15 @@
 # Notas del orador editables, con envío a Canva
 
 Sirve para cualquier página de este repo que enseñe diapositivas de un diseño de Canva con sus
-notas del orador. Con el candado abierto (solo Juan, con su clave) cada nota se puede editar y
-«Enviar cambios» las deja iguales en la página y en las notas del diseño ORIGINAL de Canva
-(versión nueva del mismo diseño, nunca una copia). Nada revisa cada X minutos.
+notas del orador. Juan y Gaby editan sin escribir clave: abren una vez su enlace de edición
+(`<página>#editar=<llave>`) en cada móvil u ordenador; desde entonces esa página les enseña
+«✏️ Editar notas». Las socias que llegan por el QR no ven el botón. «Enviar cambios» deja las notas
+iguales en la página y en el diseño ORIGINAL de Canva (versión nueva, nunca una copia).
+Nada revisa cada X minutos.
+
+Por qué un enlace y no «sin clave» del todo (15/12): Juan pidió quitar la clave. Un token de GitHub
+publicado en abierto en este repo lo anula GitHub al momento, así que el token va cifrado y la llave
+va en el enlace de edición, que no se escribe nunca a mano.
 
 Páginas conectadas: `bienvenida/` (QR 1, diseño DAHcmfVrnfo).
 
@@ -11,9 +17,9 @@ Páginas conectadas: `bienvenida/` (QR 1, diseño DAHcmfVrnfo).
 
 1. La página pinta las notas desde `<carpeta>/notas-canva.json`. Ese fichero es el único sitio
    de las notas: no se copian en el HTML.
-2. El candado (🔒, abajo a la derecha) pide la clave. Con ella el navegador descifra
-   `notas-canva/llave.json` (un token de GitHub cifrado con AES-GCM; clave derivada con
-   PBKDF2-SHA256, 600 000 vueltas). Sin la clave nadie puede editar.
+2. El enlace de edición guarda la llave en ese dispositivo (localStorage) y la quita de la barra de
+   direcciones. Con ella el navegador descifra `notas-canva/llave.json` (token de GitHub cifrado
+   AES-GCM; PBKDF2-SHA256, 100 000 vueltas, llave al azar de 24 bytes).
 3. «Enviar cambios» hace un commit de `<carpeta>/notas-canva.json` en `main` por la API de GitHub.
    - El workflow «Publicar» publica la página (1-2 min).
    - El mismo push despierta UNA vez la tarea en la nube «Notas a Canva (páginas de guías)»
@@ -58,17 +64,18 @@ No hace falta tocar la tarea en la nube: recorre todos los `notas-canva.json` de
 - La app de Claude en GitHub instalada en este repo (es la que entrega el push a la tarea en la nube
   y le deja escribir el estado).
 - `notas-canva/llave.json`: token de GitHub de grano fino, solo para `juanandressr97/guias`,
-  permiso «Contents: Read and write». Se genera en el Mac con
-  `node notas-canva/cifrar-llave.mjs` (pide el token y la clave sin enseñarlos).
-  Cambiar la clave o el token = volver a correrlo y hacer push.
+  permiso «Contents: Read and write» (hoy: «guias-notas-canva», sin caducidad). Se genera en el Mac con
+  `node notas-canva/cifrar-llave.mjs <fichero fuera del repo>`: pide el token, crea una llave nueva
+  y deja ahí los enlaces de edición. Volver a correrlo invalida los enlaces anteriores.
 - La tarea en la nube con el conector de Canva conectado en claude.ai.
 
 ## Si algo falla
 
-- «Clave incorrecta»: la clave no descifra `llave.json`.
-- «La llave guardada ya no vale»: el token caducó o se revocó → token nuevo y `cifrar-llave.mjs`.
+- «Este enlace de edición ya no vale»: se generó una llave nueva → usar el enlace nuevo.
+- «El token de GitHub ya no vale»: se revocó → token nuevo y `cifrar-llave.mjs`.
 - «Canva dio error: …» o «Canva aún no confirma»: mira la última corrida de la tarea en la nube
   (claude.ai/code/routines). La página ya quedó guardada; reintentar = volver a enviar o
   «Run now» en la tarea.
+- Una página nueva necesita su enlace: `<url de la página>#editar=<la misma llave>`.
 - Si alguien cambia las notas en Canva a mano, la página no se entera: el siguiente envío
   desde la página las pisa con lo que tenga el JSON.

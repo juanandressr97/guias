@@ -13,7 +13,6 @@
   const RAIZ = new URL('../', yo.src);                // raíz del sitio (carpeta de notas-canva/)
   const RUTA_ESTADO = RUTA.replace(/\.json$/, '.estado.json');
   const API = 'https://api.github.com/repos/' + REPO + '/contents/';
-  const CLAVE_SESION = 'notas-canva-token';
   const FIN_NUMERO = /\n\s*\d+\s*$/;                  // número suelto al final (lo deja el .pptx): no se muestra ni se edita, se conserva
 
   let datos = null;       // {diseno, notas}
@@ -50,8 +49,7 @@
   // ---------- base64 UTF-8 ----------
   const b64aTexto = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
   const textoAb64 = s => { const by = new TextEncoder().encode(s); let bin = ''; for (const x of by) bin += String.fromCharCode(x); return btoa(bin); };
-  const b64aBytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
-
+  
   // ---------- GitHub ----------
   async function gh(metodo, ruta, cuerpo) {
     const r = await fetch(ruta.startsWith('http') ? ruta : API + ruta, {
@@ -69,9 +67,20 @@
     datos = JSON.parse(b64aTexto(f.content));
   }
 
-  // ---------- candado ----------
-  async function abrirLlave(clave) {
-    const llave = await (await fetch(new URL('notas-canva/llave.json', RAIZ), { cache: 'no-store' })).json();
+  // ---------- llave ----------
+  // Sin clave que escribir (Juan, 15/12): Juan y Gaby abren una vez su enlace de edición
+  // (<página>#editar=<llave>). La llave se queda en ese dispositivo y la página enseña «Editar notas».
+  // Con ella se descifra notas-canva/llave.json (token de GitHub cifrado AES-GCM). Sin enlace no se ve el botón.
+  const GUARDA = 'notas-canva-llave';
+  const m = location.hash.match(/(?:^#|&)editar=([\w-]+)/);
+  if (m) {
+    localStorage.setItem(GUARDA, m[1]);
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  const b64aBytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+  async function leerLlave() {
+    const clave = localStorage.getItem(GUARDA);
+    const llave = await (await fetch(new URL('notas-canva/llave.json', RAIZ).href + '?t=' + Date.now(), { cache: 'no-store' })).json();
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(clave), 'PBKDF2', false, ['deriveKey']);
     const k = await crypto.subtle.deriveKey(
       { name: 'PBKDF2', salt: b64aBytes(llave.salt), iterations: llave.iter, hash: 'SHA-256' },
@@ -83,8 +92,7 @@
   // ---------- interfaz ----------
   const css = document.createElement('style');
   css.textContent = `
-  #nc-candado{position:fixed;right:6px;bottom:6px;z-index:20;width:32px;height:32px;border-radius:999px;border:0;background:rgba(90,31,51,.85);color:#fff;font-size:15px;opacity:.4;cursor:pointer;padding:0}
-  #nc-candado:hover{opacity:1}
+  #nc-candado{position:fixed;right:10px;bottom:10px;z-index:20;border-radius:999px;border:0;background:#5a1f33;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
   .nc-velo{position:fixed;inset:0;background:rgba(43,26,32,.6);z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
   .nc-caja{background:#fff;border-radius:12px;padding:18px;width:100%;max-width:340px;font-family:inherit}
   .nc-caja h2{margin:0 0 10px;font-size:1.05rem;color:#5a1f33}
@@ -103,40 +111,23 @@
   document.head.appendChild(css);
 
   const candado = document.createElement('button');
-  candado.id = 'nc-candado'; candado.type = 'button'; candado.textContent = '🔒';
-  candado.setAttribute('aria-label', 'Editar notas (solo Juan)');
-  candado.onclick = pedirClave;
-
-  function pedirClave() {
-    if (token) return entrarEdicion();
-    const velo = document.createElement('div');
-    velo.className = 'nc-velo';
-    velo.innerHTML = '<form class="nc-caja"><h2>Editar notas</h2><input type="password" autocomplete="current-password" placeholder="Clave" aria-label="Clave"><div class="nc-error"></div><div class="nc-fila"><button type="button" class="nc-btn">Cancelar</button><button class="nc-btn nc-pri">Abrir</button></div></form>';
-    document.body.appendChild(velo);
-    const f = velo.querySelector('form'), inp = f.querySelector('input'), err = f.querySelector('.nc-error'), abrir = f.querySelector('.nc-pri');
-    f.querySelector('button[type=button]').onclick = () => velo.remove();
-    velo.onclick = e => { if (e.target === velo) velo.remove(); };
-    inp.focus();
-    f.onsubmit = async e => {
-      e.preventDefault(); err.textContent = ''; abrir.disabled = true; abrir.textContent = 'Abriendo…';
-      try {
-        token = await abrirLlave(inp.value);
-        sessionStorage.setItem(CLAVE_SESION, token);
-        velo.remove();
-        entrarEdicion();
-      } catch (x) {
-        token = null;
-        err.textContent = x && x.status ? 'No pude leer las notas (' + x.status + ').' : 'Clave incorrecta.';
-        abrir.disabled = false; abrir.textContent = 'Abrir';
-      }
-    };
-  }
+  candado.id = 'nc-candado'; candado.type = 'button'; candado.textContent = '✏️ Editar notas';
+  candado.onclick = async () => {
+    if (!token) {
+      candado.disabled = true; candado.textContent = 'Abriendo…';
+      try { token = await leerLlave(); }
+      catch (_) { alert('Este enlace de edición ya no vale. Pide uno nuevo a Claude.'); }
+      candado.disabled = false; candado.textContent = '✏️ Editar notas';
+      if (!token) return;
+    }
+    entrarEdicion();
+  };
 
   let barra = null;
   async function entrarEdicion() {
     try { await leerDeGithub(); }
     catch (x) {
-      if (x.status === 401) { sessionStorage.removeItem(CLAVE_SESION); token = null; alert('La llave guardada ya no vale. Hace falta una nueva (ver notas-canva/LEEME.md).'); return; }
+      if (x.status === 401) { token = null; alert('El token de GitHub ya no vale. Hace falta uno nuevo (ver notas-canva/LEEME.md).'); return; }
       alert('No pude leer las notas de GitHub (' + (x.status || x.message) + ').'); return;
     }
     document.body.classList.add('nc-editando');
@@ -252,8 +243,7 @@
     } catch (_) {
       for (const el of huecos()) el.innerHTML = '<p class="sin">No se pudieron cargar las notas. Recarga la página.</p>';
     }
-    document.body.appendChild(candado);
-    token = sessionStorage.getItem(CLAVE_SESION);
+    if (localStorage.getItem(GUARDA)) document.body.appendChild(candado);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cargar); else cargar();
 })();
