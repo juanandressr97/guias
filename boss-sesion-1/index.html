@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BOSS Master Design · Sesión 1</title>
+<style>
+:root{--vino:#7a1838;--vino2:#5a1029;--crema:#f6efe6;--papel:#fffaf4;--oro:#c9a45c;--rosa:#f1d9dc;--tinta:#2e1a21;--suave:#7d5a65}
+*{box-sizing:border-box}
+body{margin:0;background:var(--crema);color:var(--tinta);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--vino)}
+.cab{background:linear-gradient(135deg,var(--vino) 0%,var(--vino2) 100%);color:var(--crema);padding:26px 18px 22px}
+.cab>*{max-width:820px;margin-left:auto;margin-right:auto}
+.cab h1{font:italic 600 clamp(28px,6vw,42px)/1.1 Georgia,"Times New Roman",serif;margin:4px auto 6px}
+.eti{margin:0 auto;color:var(--oro);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.sub{margin:0 auto;color:var(--rosa);font-size:.95rem}
+.cab .boton{margin-top:14px;background:var(--oro);color:var(--vino2)}
+main{max-width:820px;margin:0 auto;padding:16px 12px 48px;display:grid;gap:14px}
+.ficha{background:var(--papel);border-radius:16px;padding:14px 16px;box-shadow:0 4px 18px rgba(122,24,56,.12);border-left:4px solid var(--oro)}
+.ficha p{margin:6px 0}
+.frase{background:var(--vino);color:var(--crema);border-radius:16px;padding:16px 18px;box-shadow:0 4px 18px rgba(122,24,56,.2)}
+.frase .eti{margin:0}
+.frase blockquote{margin:6px 0 10px;font:italic 600 1.2rem/1.35 Georgia,serif;color:#fff}
+.frase p{margin:0 0 10px;color:var(--rosa)}
+.tema{background:var(--papel);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(122,24,56,.12)}
+.tema>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--oro)}
+.tema>summary::-webkit-details-marker{display:none}
+.num{background:var(--vino);color:var(--crema);border-radius:999px;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex:none}
+.tit{font:italic 600 1.2rem/1.25 Georgia,serif;color:var(--vino)}
+.tit small{display:block;font:500 .8rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--suave);margin-top:2px}
+.flecha{margin-left:auto;font-size:.8rem;color:var(--vino);background:var(--rosa);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.flecha::after{content:"▾"}
+details[open]>summary .flecha::after{content:"▴"}
+.cuerpo{padding:4px 18px 18px;border-top:3px solid var(--oro)}
+.cuerpo p{margin:10px 0}
+.cuerpo ul,.cuerpo ol{padding-left:20px;margin:8px 0}
+.cuerpo li{margin:6px 0}
+.cuerpo h3{margin:16px 0 6px;font-size:.82rem;letter-spacing:.08em;color:var(--vino);text-transform:uppercase}
+.boton{display:inline-block;background:var(--vino);color:var(--crema);text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:600}
+.cuerpo>.boton{margin-top:12px}
+.clip{display:inline-block;white-space:nowrap;text-decoration:none;background:var(--rosa);color:var(--vino);border-radius:999px;padding:0 8px;font-size:.8rem;font-weight:600;line-height:1.7;vertical-align:1px}
+.sc{display:inline-block;background:#fbf0d9;color:#6a4b1c;border:1px solid var(--oro);border-radius:999px;padding:0 8px;font-size:.78rem;font-weight:700;font-style:normal;line-height:1.6;white-space:nowrap}
+.cita{font-style:italic}
+.pie{color:var(--suave);font-size:.85rem;text-align:center;margin:8px 0 0}
+</style>
+</head><body>
+<header class="cab">
+  <p class="eti">BOSS Master Design · con José Luis</p>
+  <h1>Sesión 1: Estrategias Diciembre 2026</h1>
+  <p class="sub">Resumen por temas. Cada tema trae un botón que abre el vídeo justo en el minuto donde empieza.</p>
+  <a class="boton" href="https://youtu.be/4dTKN-oyZT0" target="_blank" rel="noopener">▶ Ver la sesión completa (1:40:26)</a>
+</header>
+<main>
+
+<section class="ficha">
+  <p><b>Quién:</b> José Luis, el mentor, con las líderes de Make it Happen, la organización de Michelle Posada <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=0" target="_blank" rel="noopener">▶ 0:00</a>. Él dice que son «un grupo elite de 17 líderes» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5241" target="_blank" rel="noopener">▶ 1:27:21</a>. Hablan también Gabriela (Gaby), Vanessa, Venecia, Lady, Andrea, Hillary, Julie, Penélope y Dilia.</p>
+  <p><b>Cuándo:</b> el mentor dice «mañana es viernes» y habla del «lunes 14» como el próximo lunes <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=860" target="_blank" rel="noopener">▶ 14:20</a>, así que se grabó el jueves 10/12. <span class="sc">sin confirmar</span> La carpeta dice 11/12, que es cuando se subió.</p>
+  <p>Lo que no se oye claro en la grabación va marcado <span class="sc">sin confirmar</span>.</p>
+</section>
+
+<section class="frase">
+  <p class="eti">La idea en una frase</p>
+  <p>En diciembre no se persiguen puntos ni volumen: se pone a la gente en movimiento con eventos y retos cortos.</p>
+  <blockquote>«Mientras más gente en tu equipo tenga movimiento en diciembre, el arranque de enero es extraordinario».</blockquote>
+  <a class="boton" href="https://youtu.be/4dTKN-oyZT0?t=4943" target="_blank" rel="noopener">▶ Ver el clip desde el 1:22:23</a>
+</section>
+
+<details class="tema"><summary><span class="num">1</span><span class="tit">Pilar 1: Comunicación<small>Mensajes que interrumpan y kits con nombre</small></span><span class="flecha"></span></summary><div class="cuerpo">
+<ul>
+<li>Mensajes «sexy, disruptivos, locos, innovadores» que interrumpan la mente de la socia y de su entorno.</li>
+<li>Ponerles nombre a los kits. Farmasi arma el kit y pone el descuento, pero el nombre que le pones transmite el resultado: «me voy a ver divina», «voy a ser el hablar de la fiesta», detox «para que me entre el vestido».</li>
+<li>Los eventos no se anuncian como «llamada de Zoom» ni como oportunidad de negocio; llevan un nombre propio <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=165" target="_blank" rel="noopener">▶ 2:45</a> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=869" target="_blank" rel="noopener">▶ 14:29</a>.</li>
+</ul>
+<a class="boton" href="https://youtu.be/4dTKN-oyZT0?t=53" target="_blank" rel="noopener">▶ Ver el clip desde el 0:53</a>
+</div></details>
+
+<details class="tema"><summary><span class="num">2</span><span class="tit">Pilar 2: Movimiento<small>No perseguir puntos: poner a la socia en acción</small></span><span class="flecha"></span></summary><div class="cuerpo">
+<ul>
+<li>«Cuando yo digo movimiento es no perseguir el volumen y los puntos». La meta es que la socia entre en acción, «no que salga a comprar, no que salga a patrocinar» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=232" target="_blank" rel="noopener">▶ 3:52</a>.</li>
+<li>Se crea con eventos que no suenan a oportunidad y que a la socia le resulta fácil invitar <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=161" target="_blank" rel="noopener">▶ 2:41</a>.</li>
+<li>Y con herramientas ya hechas («papita pelada»), por ejemplo un PDF con el mensaje para quienes la dejaron en visto en octubre y noviembre: «Hola, ¿cómo te va? Pensé en ti» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=240" target="_blank" rel="noopener">▶ 4:00</a>. «No asumo que la socia tiene esa creatividad».</li>
+<li><b>El kit como regalos:</b> un paquete de 170 que trae unos 350 dólares en producto se convierte en cuatro regalos, «para tu madre, la suegra, tu amiga» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=277" target="_blank" rel="noopener">▶ 4:37</a> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=726" target="_blank" rel="noopener">▶ 12:06</a>.</li>
+<li><b>Comparación con Amazon:</b> si Amazon paga un 5 % al afiliado, Farmasi da «30 o el 50 % como comisión de afiliada»; que compre ahí sus regalos <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=296" target="_blank" rel="noopener">▶ 4:56</a>.</li>
+<li>Las socias le dedican «3, 4 horas a la semana» y compiten con las ofertas de Sephora, Target y Walmart. Gana quien tiene «la comunicación más loca» y pone a la gente en movimiento <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=354" target="_blank" rel="noopener">▶ 5:54</a>.</li>
+<li>Eventos virtuales y presenciales, siempre con la portada de un beneficio (tutorial de maquillaje, rutina de piel) y una llamada a la acción al final <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=382" target="_blank" rel="noopener">▶ 6:22</a>.</li>
+<li>En diciembre, ticket bajo: no un kit de 180, sino un paquete de 45, 75 o 100 «masivamente alcanzable» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=442" target="_blank" rel="noopener">▶ 7:22</a>.</li>
+</ul>
+<a class="boton" href="https://youtu.be/4dTKN-oyZT0?t=134" target="_blank" rel="noopener">▶ Ver el clip desde el 2:14</a>
+</div></details>
+
+<details class="tema"><summary><span class="num">3</span><span class="tit">Pilar 3: Ritmo<small>Retos cortos y el calendario de diciembre</small></span><span class="flecha"></span></summary><div class="cuerpo">
+<ul>
+<li>Los retos de dos o tres semanas se pierden a los tres días. «Es como comerse el elefante en pedacitos»: un ciclo a la vez <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=830" target="_blank" rel="noopener">▶ 13:50</a>.</li>
+</ul>
+<h3>Calendario que propone</h3>
+<ol>
+<li>Reto de 72 h, viernes a domingo, para «calentar motores». Se reconoce el lunes 14 en un evento virtual con nombre propio <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=869" target="_blank" rel="noopener">▶ 14:29</a>.</li>
+<li>Reto de 7 días, del 14 al 20/21. Fiesta navideña el 21 («lo puedes hacer el 22, el 23, no importa») <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=907" target="_blank" rel="noopener">▶ 15:07</a>.</li>
+<li>Reto del 21 al 28 y fiesta de fin de año el 28 o el 29 <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1053" target="_blank" rel="noopener">▶ 17:33</a>.</li>
+<li>Del 29 al 31, «dos días más para que ocurran milagros» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1072" target="_blank" rel="noopener">▶ 17:52</a>.</li>
+</ol>
+<ul>
+<li><b>Retos fáciles:</b> hablar con cinco amigas, abrir cinco conversaciones, organizar un evento en casa; «trae una nueva amiga, sube 150 puntos, promueve tres paquetes, arma tu regalo» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=773" target="_blank" rel="noopener">▶ 12:53</a>.</li>
+<li><b>Reconocimiento por capas:</b> por ejemplo, a quien tenga 250 de PV, por niveles de PV y GV o a quien más patrocine <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=812" target="_blank" rel="noopener">▶ 13:32</a>. <span class="sc">sin confirmar</span> La grabación dice «PB» y «GB»; se entiende PV y GV.</li>
+<li><b>Por qué el 21:</b> después del 24 todos están con su familia. Durante años hizo sus fiestas el 23 creyendo que daban más volumen, y no era así <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=661" target="_blank" rel="noopener">▶ 11:01</a>.</li>
+<li><b>Resultado tempranero:</b> que cada directora cierre cuanto antes su rango (sus 5.000 de GV) <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=946" target="_blank" rel="noopener">▶ 15:46</a>. Meta para enero a marzo: toda directora de Make it Happen lo cierra en la primera semana, con una masa crítica de socias activas esa semana. «Primero me pongo la mascarilla de oxígeno antes de ir a oxigenar a otros» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=985" target="_blank" rel="noopener">▶ 16:25</a>.</li>
+<li>Primero la estructura («mi bronce, mi oro, mi platino»), y el volumen después <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1033" target="_blank" rel="noopener">▶ 17:13</a>.</li>
+</ul>
+<a class="boton" href="https://youtu.be/4dTKN-oyZT0?t=700" target="_blank" rel="noopener">▶ Ver el clip desde el 11:40</a>
+</div></details>
+
+<details class="tema"><summary><span class="num">4</span><span class="tit">Lo que se habló con cada participante<small>Gaby, Dilia, Vanessa, Michelle, Andrea, Julie, Hillary y Lady</small></span><span class="flecha"></span></summary><div class="cuerpo">
+<h3>Gabriela (Miami) <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1092" target="_blank" rel="noopener">▶ 18:12</a></h3>
+<ul>
+<li>Se le cayeron sus directoras, su meta de diciembre es volver a cerrar Director para construir bronce y oro en enero, y tiene al 85 % del equipo inactivo. Preguntó si los retos deben exigir estar activa.</li>
+<li>Ella misma dijo que para esas socias 125 es mucho y 75 sería el «mango bajito».</li>
+<li>El mentor: esa audiencia (esposas, amas de casa, madres) tiene una barrera en los 100 USD. Que arme combos navideños con historia que, <b>con impuestos y envío, no pasen de 80 USD</b>. «Un buen sistema diseñado tiene que tener sentido para la audiencia» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1285" target="_blank" rel="noopener">▶ 21:25</a>.</li>
+<li>Esas socias todavía tienen «mentalidad de fan del producto», como quien paga Costco y aún no ha ido a comprar <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1369" target="_blank" rel="noopener">▶ 22:49</a>.</li>
+<li>El tono: «pensé en ti, mira estos regalables que estoy armando», no «te veo achatado, actívate» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1430" target="_blank" rel="noopener">▶ 23:50</a>.</li>
+<li>Si 10 de ellas compran 75, son 750, pero lo que importa es «el efecto dominó de 10 que entraron en movimiento» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1761" target="_blank" rel="noopener">▶ 29:21</a>.</li>
+</ul>
+<h3>Dilia <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1449" target="_blank" rel="noopener">▶ 24:09</a></h3>
+<ul><li>Los 125 no determinan tu negocio; «nadie viene de Costco a decirte… eres una fracasada». Viene de Herbalife y dice que el «multinivel viejo de latigazos» ya no funciona.</li></ul>
+<h3>Vanessa (República Dominicana) <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1588" target="_blank" rel="noopener">▶ 26:28</a></h3>
+<ul>
+<li>Compró cuatro entradas al Festival Presidente para quien se activara en cierta semana y solo se activaron dos. Cree que da demasiado.</li>
+<li>El mentor: lo hizo «por mucho tiempo» y no es sostenible. Con premios materiales «la gente se confunde» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1682" target="_blank" rel="noopener">▶ 28:02</a>.</li>
+<li>Incentivos materiales solo para líderes (un retiro de 10 líderes en Punta Cana). Para la masa, el nombre en las láminas del evento <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1713" target="_blank" rel="noopener">▶ 28:33</a>.</li>
+<li>«La gente continuará haciendo aquellas cosas por las cuales son reconocidas» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1839" target="_blank" rel="noopener">▶ 30:39</a>.</li>
+</ul>
+<h3>Michelle <span class="sc">sin confirmar</span> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2046" target="_blank" rel="noopener">▶ 34:06</a></h3>
+<ul>
+<li>Por el contexto parece Michelle, pero no se dice quién habla. Vio que cuatro chicas de su equipo (Lady, Andrea, María Ángela y Génesis) ya hacen esto, con clases gratis de maquillaje o nutrición, algunas en TikTok.</li>
+<li>El mentor: «habla con ellas uno a uno, extrae el oro… edifícalas» y que cuenten su testimonio <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2124" target="_blank" rel="noopener">▶ 35:24</a>.</li>
+</ul>
+<h3>Andrea <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2149" target="_blank" rel="noopener">▶ 35:49</a></h3>
+<ul>
+<li>Su evento «Pijama Party Makeup» el 20/12: labios rojos perfectos, todas en pijama roja, con paquetes de regalo.</li>
+<li>En sus eventos de pilates, la gente personaliza su vaso con stickers mientras ella sirve Morning Glow. Primero conecta; si no vende, al menos se lleva un follow en Instagram.</li>
+<li>El mentor le pidió que documente cuál es el oro de su evento (invitación, agenda, duración, música, tips) para pasarlo a las demás <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2226" target="_blank" rel="noopener">▶ 37:06</a>.</li>
+</ul>
+<h3>Julie (Venezuela) <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2348" target="_blank" rel="noopener">▶ 39:08</a></h3>
+<ul><li>Duda de que allí se pueda cobrar la entrada; un evento con cover de 5 USD en San Cristóbal tuvo muy pocas inscripciones.</li></ul>
+<h3>Hillary (Costa Rica) <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2561" target="_blank" rel="noopener">▶ 42:41</a></h3>
+<ul><li>A su primer evento, gratis, no llegó nadie. Desde entonces cobra «así sea por un café», y de 15 que pagan llegan 10.</li></ul>
+<h3>Lady <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3919" target="_blank" rel="noopener">▶ 1:05:19</a></h3>
+<ul>
+<li>Preguntó cómo lograr que lleguen activas a su pijamada de Navidad del 19. <span class="sc">sin confirmar</span> Ella dice el 19 y el mentor después dice «este domingo» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5774" target="_blank" rel="noopener">▶ 1:36:14</a>; el 19/12 es sábado.</li>
+<li>El mentor: «¿Yo tengo que estar activo para ir a tu pijamada?». El evento tiene que ser tan bueno que la socia se active en 24 horas.</li>
+<li>Lady contó que su equipo arma regalos de 20 a 90 USD (cuatro cremas, 20; BB Cream con labial, 35) <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4296" target="_blank" rel="noopener">▶ 1:11:36</a>. El mentor: bien, pero que se vean sexy, en paquete con celofán y caja <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4346" target="_blank" rel="noopener">▶ 1:12:26</a>.</li>
+</ul>
+<a class="boton" href="https://youtu.be/4dTKN-oyZT0?t=1092" target="_blank" rel="noopener">▶ Ver el clip desde el 18:12</a>
+</div></details>
+
+<details class="tema"><summary><span class="num">5</span><span class="tit">Cobrar los eventos presenciales<small>Por qué cobrar y el caso de Madrid</small></span><span class="flecha"></span></summary><div class="cuerpo">
+<ul>
+<li>Cuando todo es gratis no hay urgencia y cuesta conseguir confirmaciones. El pago dice cuántas van de verdad, precalifica a la audiencia, y quien pagó 5 USD es «más propensa a que te compre un kit» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2462" target="_blank" rel="noopener">▶ 41:02</a>.</li>
+<li>Condición: el flyer promete dos o tres entregables claros, por ejemplo una guía de nutrición de 30 días <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2434" target="_blank" rel="noopener">▶ 40:34</a>.</li>
+</ul>
+<h3>El caso de Madrid (abril de 2026) <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2633" target="_blank" rel="noopener">▶ 43:53</a></h3>
+<ul>
+<li>Pilates en el Parque del Retiro: 10 EUR con inscripción anticipada (hasta 5 días antes) y 15 EUR en la puerta.</li>
+<li>Duración máxima de 45 minutos, «que queden con ganas».</li>
+<li>Degustación de Morning Glow y una guía de 30 días con los ingredientes de la bebida y el kit.</li>
+<li>Llegaron 30 y en las 48 horas siguientes se inscribieron «casi todas». <span class="sc">sin confirmar</span> Solo dice «casi todas», y del precio del kit dice «creo que en 75 euros, no me acuerdo» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2764" target="_blank" rel="noopener">▶ 46:04</a>.</li>
+</ul>
+<a class="boton" href="https://youtu.be/4dTKN-oyZT0?t=2337" target="_blank" rel="noopener">▶ Ver el clip desde el 38:57</a>
+</div></details>
+
+<details class="tema"><summary><span class="num">6</span><span class="tit">Evento bueno, malo y feo<small>La transición, las dos opciones y los grupos</small></span><span class="flecha"></span></summary><div class="cuerpo">
+<p>Lo explicó con la película <i>El bueno, el malo y el feo</i> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2800" target="_blank" rel="noopener">▶ 46:40</a>.</p>
+<ul>
+<li><b>Malo:</b> todo es «mi compañía, mi producto, mi plan de compensación». «Sueno a fanático de culto» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2837" target="_blank" rel="noopener">▶ 47:17</a>.</li>
+<li><b>Feo:</b> todo es sobre mí: «yo era pobre… miren el carro… recibí un cheque de 137 mil» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3584" target="_blank" rel="noopener">▶ 59:44</a>.</li>
+<li><b>Bueno:</b> centrado en la experiencia de quien asiste. Cierra «dándoles en bandeja de plata la herramienta para que la vivan cuantas veces quieran» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2982" target="_blank" rel="noopener">▶ 49:42</a>.</li>
+</ul>
+<h3>La transición <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2880" target="_blank" rel="noopener">▶ 48:00</a></h3>
+<ul>
+<li>Hacia el minuto 31 termina el tutorial. Se pide permiso para contar «mis productos secretos», de «una empresa europea con más de 70 años» que no se encuentra en Walmart. No hace falta decir el nombre de la marca: «Esto no es engañoso. Esto es estratégico» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3114" target="_blank" rel="noopener">▶ 51:54</a>.</li>
+<li>Si cobraste por una clase, primero cumples la promesa y luego dices: «ya terminamos la clase… se pueden quedar y les explico los tres pasos para que comience su transformación». Según él, se queda el 99,9 % <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3653" target="_blank" rel="noopener">▶ 1:00:53</a>.</li>
+<li>Lo aprendió porque más de una asistente le dijo «me siento engañada» cuando hablaba del negocio sin transición <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3627" target="_blank" rel="noopener">▶ 1:00:27</a>.</li>
+</ul>
+<h3>Dos opciones con el mismo enlace <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3150" target="_blank" rel="noopener">▶ 52:30</a></h3>
+<p>El enlace es el de inscripción del back office, no el de la tienda.</p>
+<ul>
+<li><b>Opción 1:</b> te llevas lo que usamos, activas tu descuento de afiliada, recibes novedades y tienes acceso directo al fabricante.</li>
+<li><b>Opción 2:</b> lo mismo, más una guía de 30 días para monetizarlo.</li>
+<li>Al principio no menciona el 30 o el 50 %, «por muchas razones que después les explicaré» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3537" target="_blank" rel="noopener">▶ 58:57</a>. No llegó a explicarlas en esta sesión.</li>
+</ul>
+<h3>Cada opción va a un grupo de WhatsApp distinto <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3248" target="_blank" rel="noopener">▶ 54:08</a></h3>
+<ul>
+<li><b>Grupo de la opción 1:</b> consumidoras. Se habla de producto y belleza, y no se las invade: dan «puntos del bueno todos los meses con recompra». De vez en cuando se pregunta quién quiere monetizar y se le pasa el otro grupo. «Siempre voy a pedir permiso y creo la intriga» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3300" target="_blank" rel="noopener">▶ 55:00</a>.</li>
+<li><b>Grupo de la opción 2:</b> «mis futuras líderes». Primera clase en las 72 h siguientes a la compra del kit (unboxing, evento de lanzamiento) y luego una clase por semana durante los primeros 30 días <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3553" target="_blank" rel="noopener">▶ 59:13</a>.</li>
+</ul>
+<h3>Tarjetas de Vanessa <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3379" target="_blank" rel="noopener">▶ 56:19</a></h3>
+<p>Para su evento presencial del martes, «Gratitude Experience», diseñó una tarjeta con la pregunta «¿Qué más es posible para mí?» y casillas: bienestar, ingreso adicional, marca personal, negocio digital, conectar con empresarias. El mentor: entregarla al final, después de la invitación con las dos opciones, a los tres grupos (opción 1, opción 2 y «no sé»), para capturar los datos.</p>
+<a class="boton" href="https://youtu.be/4dTKN-oyZT0?t=2770" target="_blank" rel="noopener">▶ Ver el clip desde el 46:10</a>
+</div></details>
+
+<details class="tema"><summary><span class="num">7</span><span class="tit">Regalables con la oferta del día<small>La herramienta, el argumento y el lenguaje</small></span><span class="flecha"></span></summary><div class="cuerpo">
+<ul>
+<li>Ese día había ofertas de skin care, maquillaje y nutrición que terminaban a medianoche <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4144" target="_blank" rel="noopener">▶ 1:09:04</a>.</li>
+<li><b>La herramienta:</b> un flyer o PDF (lo puede hacer la IA) con tres o cuatro paquetes: «estos son tus regalables para que quedes como princesa», con la oferta abajo <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4150" target="_blank" rel="noopener">▶ 1:09:10</a>.</li>
+<li><b>El argumento:</b> con 150 son cuatro regalos de menos de 50 cada uno, cuando «nada decente» en Walmart, Target o Costco cuesta menos <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4260" target="_blank" rel="noopener">▶ 1:11:00</a>. «La oferta es el detonador, pero no es la razón para yo salir a comprar» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4199" target="_blank" rel="noopener">▶ 1:09:59</a>.</li>
+<li><b>Precios de los kits en oferta:</b> <span class="sc">sin confirmar</span> «de 125 puntos, 135 dólares, 149 dólares», dicho a trozos; no queda claro qué precio es de qué kit <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4232" target="_blank" rel="noopener">▶ 1:10:32</a>.</li>
+<li><b>El lenguaje:</b> no «compra 150 para que te actives», sino «maximiza tu link de afiliada… queda como una reina». El 12 o el 15 % llegan «como consecuencia» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4398" target="_blank" rel="noopener">▶ 1:13:18</a>.</li>
+<li><b>Si Farmasi saca una promo</b> se mete en el reto; «si no sacan nada, la inventamos» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4509" target="_blank" rel="noopener">▶ 1:15:09</a>.</li>
+<li><b>Una socia en España</b> arma packs de 10 EUR como gancho y luego ofrece otros «más exclusivos» y vende los caros. El mentor: «eso es oro» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4523" target="_blank" rel="noopener">▶ 1:15:23</a>. <span class="sc">sin confirmar</span> No se dice quién lo contó; el mentor responde «Venecia, eso es oro».</li>
+</ul>
+<a class="boton" href="https://youtu.be/4dTKN-oyZT0?t=4121" target="_blank" rel="noopener">▶ Ver el clip desde el 1:08:41</a>
+</div></details>
+
+<details class="tema"><summary><span class="num">8</span><span class="tit">Otras ideas<small>Talento, corazón-cabeza-manos, nombres con IA y encadenar eventos</small></span><span class="flecha"></span></summary><div class="cuerpo">
+<ul>
+<li><b>Talento de cada socia:</b> «zapatero a su zapato». La que es buena en tutoriales, de estrella en tu evento aunque no dé muchos puntos. «Los puntos van a llegar, pero el punto no llega si tú no me atrapas el corazón» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4592" target="_blank" rel="noopener">▶ 1:16:32</a>.</li>
+<li><b>Corazón, cabeza, manos (John Maxwell):</b> primero tocas el corazón («cómo te extraño»), luego llega la idea («haz un evento virtual») y al final la acción. Se evita «actívate para que te paguen los puntos… tiene que ser 125»; se dice «cómo puedes maximizar tu experiencia en Farmasi» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4641" target="_blank" rel="noopener">▶ 1:17:21</a>.</li>
+<li><b>Hacerle el evento a una socia</b> (idea para «Gaby y compañía»): la líder da el tutorial por Zoom para los contactos de una socia con ganas, y la socia solo invita. «Es mi regalo de Navidad para ti». Flyer potente, «nada de enlace Zoom» hasta tener 10–15 interesadas <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4870" target="_blank" rel="noopener">▶ 1:21:10</a>.</li>
+<li><b>Calendario sin saturar:</b> «cilantro es bueno, pero no tanto». Un tema distinto cada día: tutorial, regalos navideños, combos, mapa de sueños (45 minutos, con música), detox para la fiesta <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1906" target="_blank" rel="noopener">▶ 31:46</a>.</li>
+<li><b>Ir con la corriente:</b> si todo el mundo habla de Navidad, los eventos son navideños. Recordó el carnaval de Puerto La Cruz, con más de 500 personas y reinas elegidas por resultados <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=620" target="_blank" rel="noopener">▶ 10:20</a> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1553" target="_blank" rel="noopener">▶ 25:53</a>.</li>
+<li><b>Cata de vinos:</b> una participante hace una para sus líderes del 12 % en adelante, para crear FOMO y prospectar. El mentor: «si es lo que funciona en tu mercado» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=562" target="_blank" rel="noopener">▶ 9:22</a>.</li>
+<li><b>Nombres con IA:</b> usar ChatGPT con buen contexto <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5205" target="_blank" rel="noopener">▶ 1:26:45</a>. Lo probó en vivo con un asistente de voz <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5235" target="_blank" rel="noopener">▶ 1:27:15</a>, que propuso: Jingle and Glow, Mistletoe Makeup, Ponte bella que llegó diciembre, Se prendió el glam, Qué labios mamacita, Más brillo menos drama, Piel de reina actitud de jefa, Brinda goza y cuídate, Que no pare el bienestar, Rico rico y saludable, Sabor salud y vacilón, Date el gustazo, Un diciembre con sabor, Vívete diciembre. <span class="sc">sin confirmar</span> Otro nombre propuesto suena a «De Cero a Viva» o «De cero a diva» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5384" target="_blank" rel="noopener">▶ 1:29:44</a>.</li>
+<li><b>Date el gustazo:</b> una participante quería un mini combo de detox para no engordar en las fiestas. El mentor lo unió con Morning Glow: «come lo que quieras… y aquí tienes» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5467" target="_blank" rel="noopener">▶ 1:31:07</a>.</li>
+<li><b>Mapa de sueños de Lady:</b> «Querido Santa, sírveme otra que todavía me quedan sueños por pedir. Una noche entre amigas con vino, mascarillas y un mapa de sueños para 2027. Te guardo una copa» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5549" target="_blank" rel="noopener">▶ 1:32:29</a>.</li>
+<li><b>Encadenar eventos:</b> «el evento es tan bueno como el siguiente evento que tú convocas en ese evento»; si no, «te dicen bye bye hasta enero» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5759" target="_blank" rel="noopener">▶ 1:35:59</a>. Secuencia de temporada <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5849" target="_blank" rel="noopener">▶ 1:37:29</a>:
+  <ul>
+  <li>Navidad (21);</li>
+  <li>vision board (21–23/24);</li>
+  <li>resoluciones de año nuevo (28–30);</li>
+  <li>«Feliz Año», del 2 al 4 de enero («it's not about business»);</li>
+  <li>Día de Reyes (6/1): reconocer en las láminas a quien tenga 75 de PV;</li>
+  <li>un carnaval propio antes del de febrero.</li>
+  </ul></li>
+<li>«En el momento en que perdemos el sentido de comunidad empieza a bajar la actividad» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5907" target="_blank" rel="noopener">▶ 1:38:27</a>.</li>
+</ul>
+<a class="boton" href="https://youtu.be/4dTKN-oyZT0?t=4592" target="_blank" rel="noopener">▶ Ver el clip desde el 1:16:32</a>
+</div></details>
+
+<details class="tema"><summary><span class="num">9</span><span class="tit">El evento de Juan y Gaby<small>«El arte de cuidarte y prosperar»</small></span><span class="flecha"></span></summary><div class="cuerpo">
+<p>Alguien dijo que su equipo ya tenía en el calendario un evento, «El arte de cuidarte y prosperar» (cuidar el corazón, la salud mental y el cuerpo durante las fiestas), y que esperaban esta clase para cerrar el contenido. <span class="sc">sin confirmar</span> No se dice quién habló: habla en plural («nosotros»), sin nombre.</p>
+<p>El mentor respondió: «está excelente», pero «¿eso suena a ambiente navideño?… tenemos que darle un twist» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5156" target="_blank" rel="noopener">▶ 1:25:56</a>.</p>
+<a class="boton" href="https://youtu.be/4dTKN-oyZT0?t=5113" target="_blank" rel="noopener">▶ Ver el clip desde el 1:25:13</a>
+</div></details>
+
+<details class="tema"><summary><span class="num">10</span><span class="tit">Tareas que quedaron<small>Lo que cada una se llevó de la sesión</small></span><span class="flecha"></span></summary><div class="cuerpo">
+<ol>
+<li><b>Hoy, antes de que la oferta cierre a medianoche:</b> concretar algo sencillo que ponga a la gente en movimiento. Para todas <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3818" target="_blank" rel="noopener">▶ 1:03:38</a> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5709" target="_blank" rel="noopener">▶ 1:35:09</a>.</li>
+<li><b>Reto de viernes a domingo</b> con reconocimiento virtual el lunes, sin premio, solo el nombre. Lo crea Venecia con el mentor, listo el viernes a las 10–11 am. Se ajusta si Farmasi saca promo a mediodía. Penélope se ofrece a apoyar <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4448" target="_blank" rel="noopener">▶ 1:14:08</a> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4999" target="_blank" rel="noopener">▶ 1:23:19</a>. <span class="sc">sin confirmar</span> Sobre la hora de la promo dice «mediodía, entre 2 y 3 de la tarde» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4504" target="_blank" rel="noopener">▶ 1:15:04</a>, y las dos cosas se contradicen.</li>
+<li><b>Coordinar el reto con Michelle</b> para que sea el mismo en toda Make it Happen <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5053" target="_blank" rel="noopener">▶ 1:24:13</a> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5723" target="_blank" rel="noopener">▶ 1:35:23</a>.</li>
+<li><b>Nombres, combos, flyers y comunicación:</b> Michelle propuso a Vanessa Márquez <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5185" target="_blank" rel="noopener">▶ 1:26:25</a>; al final el mentor se lo encargó a Lady con Andrea <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5655" target="_blank" rel="noopener">▶ 1:34:15</a>.</li>
+<li><b>Replicar antes del 21/12, en cada equipo, algo parecido al evento presencial del 19/12</b> que hace Michelle con Gaby y Cristina para toda la organización. Lo propuso Michelle como reto <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3750" target="_blank" rel="noopener">▶ 1:02:30</a> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3818" target="_blank" rel="noopener">▶ 1:03:38</a>.</li>
+<li><b>Andrea documenta el oro de su evento</b> para pasarlo a las demás <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2226" target="_blank" rel="noopener">▶ 37:06</a>.</li>
+<li><b>Próxima sesión: martes 15/12</b>, para contar cómo fue el reto de viernes a domingo <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=6004" target="_blank" rel="noopener">▶ 1:40:04</a>.</li>
+</ol>
+<a class="boton" href="https://youtu.be/4dTKN-oyZT0?t=3750" target="_blank" rel="noopener">▶ Ver el clip desde el 1:02:30</a>
+</div></details>
+
+<details class="tema"><summary><span class="num">11</span><span class="tit">Lo que queda sin confirmar<small>Lo que no se oye claro en la grabación</small></span><span class="flecha"></span></summary><div class="cuerpo">
+<ul>
+<li><b>Fecha de grabación:</b> por lo que dice el mentor fue el jueves 10/12; la carpeta dice 11/12 <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=846" target="_blank" rel="noopener">▶ 14:06</a>.</li>
+<li><b>PV y GV:</b> la grabación dice «PB» y «GB» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=812" target="_blank" rel="noopener">▶ 13:32</a> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=972" target="_blank" rel="noopener">▶ 16:12</a> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5961" target="_blank" rel="noopener">▶ 1:39:21</a>; se entiende PV y GV.</li>
+<li><b>Quién dijo</b> lo de las cuatro chicas que ya hacen eventos <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2046" target="_blank" rel="noopener">▶ 34:06</a>. Por el contexto parece Michelle, pero no se dice.</li>
+<li><b>Quién presentó «El arte de cuidarte y prosperar»</b> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5113" target="_blank" rel="noopener">▶ 1:25:13</a>: habla en plural («nosotros»), sin nombre.</li>
+<li><b>Quién contó</b> lo de la socia de España con packs de 10 EUR <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4523" target="_blank" rel="noopener">▶ 1:15:23</a>. El mentor responde «Venecia, eso es oro».</li>
+<li><b>Quién hizo</b> el reto de contenido con labial rojo del año pasado, con unos 200 USD de premio <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3842" target="_blank" rel="noopener">▶ 1:04:02</a>.</li>
+<li><b>El nombre propuesto</b> como «De Cero a Viva» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5384" target="_blank" rel="noopener">▶ 1:29:44</a>: los subtítulos de YouTube dicen «De ser a diva». Puede ser «De cero a diva».</li>
+<li><b>«Teeny Power» / «Tinning Power»</b> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5590" target="_blank" rel="noopener">▶ 1:33:10</a>: no se entiende qué es.</li>
+<li><b>Precios de los kits en oferta</b> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4232" target="_blank" rel="noopener">▶ 1:10:32</a>: «de 125 puntos, 135 dólares, 149 dólares», dicho a trozos; no queda claro qué precio es de qué kit.</li>
+<li><b>Hora de las promos:</b> «Mediodía, entre 2 y 3 de la tarde» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=4504" target="_blank" rel="noopener">▶ 1:15:04</a>: las dos cosas se contradicen.</li>
+<li><b>Madrid:</b> el precio del kit, «creo que en 75 euros, no me acuerdo» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2764" target="_blank" rel="noopener">▶ 46:04</a>, y las inscripciones, solo «casi todas» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=2700" target="_blank" rel="noopener">▶ 45:00</a>.</li>
+<li><b>La pijamada de Lady:</b> ella dice el 19 <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=3919" target="_blank" rel="noopener">▶ 1:05:19</a> y el mentor después dice «este domingo» <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5774" target="_blank" rel="noopener">▶ 1:36:14</a>. El 19/12 es sábado.</li>
+<li><b>«Lo hacen en Revolution también»</b> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=1696" target="_blank" rel="noopener">▶ 28:16</a> y <b>«The Revolution»</b> <a class="clip" href="https://youtu.be/4dTKN-oyZT0?t=5921" target="_blank" rel="noopener">▶ 1:38:41</a>: no se aclara a qué organización se refiere.</li>
+<li><b>Nombres de personas:</b> como los oye la grabación. «Ladies» es Lady; Vanessa y Venecia parecen dos personas distintas.</li>
+</ul>
+</div></details>
+
+<p class="pie">Sacado solo de la grabación de la sesión (1:40:26). Toca un minuto <span class="clip">▶ 0:53</span> para abrir el vídeo ahí.</p>
+</main>
+</body></html>
