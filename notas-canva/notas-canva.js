@@ -83,7 +83,7 @@
   // ---------- interfaz ----------
   const css = document.createElement('style');
   css.textContent = `
-  #nc-candado{position:fixed;right:12px;bottom:12px;z-index:20;width:40px;height:40px;border-radius:999px;border:0;background:rgba(90,31,51,.85);color:#fff;font-size:18px;opacity:.55;cursor:pointer}
+  #nc-candado{position:fixed;right:6px;bottom:6px;z-index:20;width:32px;height:32px;border-radius:999px;border:0;background:rgba(90,31,51,.85);color:#fff;font-size:15px;opacity:.4;cursor:pointer;padding:0}
   #nc-candado:hover{opacity:1}
   .nc-velo{position:fixed;inset:0;background:rgba(43,26,32,.6);z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
   .nc-caja{background:#fff;border-radius:12px;padding:18px;width:100%;max-width:340px;font-family:inherit}
