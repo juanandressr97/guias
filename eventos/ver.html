@@ -56,6 +56,17 @@ function pintarSinCandado() {
   });
 }
 
+/* Workbook descargable al final (si el evento lo tiene en eventos.json). */
+function workbookHtml(w) {
+  if (!w) return '';
+  return '<section class="workbook" id="workbook"><p class="eti">Para descargar</p>' +
+    '<h2>' + esc(w.titulo) + '</h2><p>' + esc(w.de_que_va) + '</p>' +
+    '<div class="wb-paginas">' + w.paginas.map(function (src, k) {
+      return '<a href="' + esc(src) + '" target="_blank" rel="noopener"><img src="' + esc(src) + '" alt="Workbook, página ' + (k + 1) + '" loading="lazy" width="900" height="1165"></a>';
+    }).join('') + '</div>' +
+    '<a class="boton" href="' + esc(w.pdf) + '" download="' + esc(w.archivo || 'workbook.pdf') + '">⬇ Descargar el workbook (PDF)</a></section>';
+}
+
 /* ---- Ver en grande ---- */
 var i = 0, g = document.getElementById('grande'), gi = g.querySelector('img');
 function ver(n) { i = (n + imgs.length) % imgs.length; gi.src = imgs[i]; gi.alt = 'Diapositiva ' + (i + 1); g.classList.add('abierta'); }
@@ -81,7 +92,7 @@ Promise.all([
       '<button class="ver" data-i="' + k + '" type="button" aria-label="Ver la diapositiva ' + d.n + ' en grande"><img src="' + esc(imgs[k]) + '" alt="Diapositiva ' + d.n + ': ' + esc(d.titulo) + '" loading="' + (k < 2 ? 'eager' : 'lazy') + '" width="1600" height="900"></button>' +
       '<details><summary><span class="num">' + d.n + '</span> ' + esc(d.titulo) + ' <span class="flecha">Notas</span></summary>' +
       '<div class="notas" data-nota="' + d.n + '"><p class="sin">Cargando notas…</p></div></details></article>';
-  }).join('');
+  }).join('') + workbookHtml(evento.workbook);
   document.querySelectorAll('.ver').forEach(function (b) { b.onclick = function () { ver(+b.dataset.i); }; });
   var s = document.createElement('script');
   s.src = '../notas-canva/notas-canva.js';

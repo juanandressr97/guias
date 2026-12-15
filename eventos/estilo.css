@@ -49,3 +49,12 @@ details[open] .flecha::after{content:" ▴"}
 #grande .botones{display:flex;gap:10px;margin-top:10px}
 #grande button{background:var(--oro);color:var(--vino2);border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:1rem}
 @media (min-width:760px){.evento{display:grid;grid-template-columns:1.1fr 1fr}.cuerpo{border-top:0;border-left:4px solid var(--oro)}}
+/* Workbook al final de la llamada */
+.workbook{background:linear-gradient(135deg,var(--vino) 0%,var(--vino2) 100%);color:var(--crema);border-radius:16px;padding:18px 16px 20px;box-shadow:0 4px 18px rgba(122,24,56,.2)}
+.workbook .eti{margin:0}
+.workbook h2{margin:4px 0 6px;font:italic 600 1.45rem/1.2 Georgia,serif;color:#fff}
+.workbook p{margin:0 0 12px;color:var(--rosa)}
+.wb-paginas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.wb-paginas a{display:block;border-radius:8px;overflow:hidden;background:var(--crema)}
+.wb-paginas img{display:block;width:100%;height:auto}
+.workbook .boton{background:var(--oro);color:var(--vino2);font-weight:700}

@@ -1,5 +1,5 @@
 {
- "para_que": "Lista de launch parties del QR 8. Para añadir un evento: una entrada aquí y su carpeta con las diapositivas (01.jpg…), diapositivas.json (orden, título, imagen) y notas-canva.json (notas del orador de Canva).",
+ "para_que": "Lista de launch parties del QR 8. Para añadir un evento: una entrada aquí y su carpeta con las diapositivas (01.jpg…), diapositivas.json (orden, título, imagen) y notas-canva.json (notas del orador de Canva). Opcional: \"workbook\" con el PDF y sus páginas en imagen, exportados de su diseño de Canva.",
  "eventos": [
   {
    "id": "el-arte-de-cuidarte",
@@ -14,7 +14,18 @@
     "Ejercicio: cada asistente se califica del 1 al 10 en cuerpo, mente, corazón, ambiente y finanzas. Luego, los cinco hábitos de una persona próspera, uno por área.",
     "Cierre: elegir el área que más lo necesita y responder cuatro preguntas; la invitación (Fit Revolution y Farmasi, y una guía con los cinco hábitos y el WhatsApp de quien invitó) y «Métete en la foto».",
     "Las notas están escritas para diciembre: hablan de la Navidad y de las reuniones familiares."
-   ]
+   ],
+   "workbook": {
+    "titulo": "Workbook Fit Revolution Business Club",
+    "canva": "DAHdinTUpCE",
+    "pdf": "el-arte-de-cuidarte/workbook.pdf",
+    "archivo": "Workbook - El arte de cuidarte y prosperar.pdf",
+    "paginas": [
+     "el-arte-de-cuidarte/workbook-1.jpg",
+     "el-arte-de-cuidarte/workbook-2.jpg"
+    ],
+    "de_que_va": "Dos páginas para llenar a mano. La 1: del 1 al 10 en cuerpo, mente, corazón, ambiente y finanzas; una pregunta por cada hábito, y el área que más necesita de ti. La 2: la clase de Pilates de regalo y los kits del Business Club."
+   }
   }
  ]
 }
