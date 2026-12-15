@@ -1,5 +1,5 @@
 {
- "para_que": "Lista de launch parties del QR 8. Para añadir un evento: una entrada aquí y su carpeta con las diapositivas (01.jpg…) y diapositivas.json.",
+ "para_que": "Lista de launch parties del QR 8. Para añadir un evento: una entrada aquí y su carpeta con las diapositivas (01.jpg…), diapositivas.json (orden, título, imagen) y notas-canva.json (notas del orador de Canva).",
  "eventos": [
   {
    "id": "el-arte-de-cuidarte",

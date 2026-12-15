@@ -4,40 +4,31 @@
 <meta name="robots" content="noindex">
 <title>Launch party · Fit Revolution</title>
 <link rel="stylesheet" href="estilo.css">
-<script src="../comun/notas-editables.js"></script>
 </head><body>
 <header class="cab">
-  <div><a class="volver" href="./">← Todos los eventos</a><button class="candado" id="candado" type="button">🔒 Editar notas</button></div>
+  <a class="volver" href="./">← Todos los eventos</a>
   <p class="eti">Launch party</p>
   <h1 id="titulo">Cargando…</h1>
   <p class="sub">Toca una diapositiva para verla en grande · abre «Notas» para saber qué decir</p>
 </header>
 <main class="diapos" id="diapos"></main>
 
-<div class="barra-envio" id="barra"><span class="cuenta" id="cuenta">Sin cambios</span><button type="button" id="cerrar-edicion" style="background:transparent;color:var(--crema);border:1px solid rgba(255,255,255,.4)">Cerrar</button><button type="button" id="enviar" disabled>Enviar cambios</button></div>
-<div class="aviso" id="aviso" role="status"></div>
-
-<dialog id="dlg-clave"><form method="dialog" id="form-clave">
-  <h2>Editar notas</h2>
-  <p>Escribe tu clave para editar las notas y enviarlas a Canva.</p>
-  <input type="password" id="clave" autocomplete="current-password" placeholder="Clave" required>
-  <div class="fila"><button class="no" value="no" type="button" id="clave-no">Cancelar</button><button class="si" value="si">Abrir</button></div>
-</form></dialog>
-
 <div id="grande" role="dialog" aria-modal="true"><img alt=""><div class="botones"><button id="ant" type="button">‹</button><button id="cerrar" type="button">Cerrar</button><button id="sig" type="button">›</button></div></div>
 
 <script>
+/* Las notas viven en <evento>/notas-canva.json (única fuente, igual que el QR 1).
+   El candado, la edición y «Enviar cambios» a Canva los pone ../notas-canva/notas-canva.js (común con el QR 1). */
 var id = new URLSearchParams(location.search).get('e') || '';
-var datos = null, evento = null, imgs = [];
+var imgs = [];
 
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-/* Las notas se guardan tal cual vienen de Canva; aquí solo se les da forma para leerlas. */
+/* Da forma a las notas para leerlas; el texto no se toca. */
 function notasHtml(t) {
   if (!t || !t.trim()) return '<p class="sin">Esta diapositiva aún no tiene notas en Canva.</p>';
-  var out = [], lista = [], lineas = t.split('\n'), enCabecera = false, cab = [];
+  var out = [], lista = [], enCabecera = false, cab = [];
   function cierraLista() { if (lista.length) { out.push('<ul>' + lista.join('') + '</ul>'); lista = []; } }
-  lineas.forEach(function (linea) {
+  t.split('\n').forEach(function (linea) {
     var l = linea.trim();
     if (/^━+$/.test(l)) {
       if (enCabecera) { cierraLista(); out.push('<h3>' + esc(cab.join(' ')) + '</h3>'); cab = []; }
@@ -54,93 +45,16 @@ function notasHtml(t) {
   cierraLista();
   return out.join('');
 }
+window.NotasCanva = { pintar: function (el, texto) { el.innerHTML = notasHtml(texto); } };
 
-function base() { return id + '/'; }
-
-function pintar() {
-  var b = NotasEditables.borradores(id);
-  document.getElementById('diapos').innerHTML = datos.diapositivas.map(function (d, k) {
-    var texto = b[d.n] != null ? b[d.n] : d.notas;
-    return '<article class="diapo' + (b[d.n] != null ? ' cambiada' : '') + '" id="d' + d.n + '" data-n="' + d.n + '">' +
-      '<button class="ver" data-i="' + k + '" type="button" aria-label="Ver la diapositiva ' + d.n + ' en grande"><img src="' + base() + esc(d.imagen) + '" alt="Diapositiva ' + d.n + ': ' + esc(d.titulo) + '" loading="' + (k < 2 ? 'eager' : 'lazy') + '" width="1600" height="900"></button>' +
-      '<details><summary><span class="num">' + d.n + '</span> ' + esc(d.titulo) + ' <span class="flecha">Notas</span></summary>' +
-      '<div class="notas"><div class="leida">' + notasHtml(texto) + '</div></div></details></article>';
-  }).join('');
-  document.querySelectorAll('.ver').forEach(function (btn) { btn.onclick = function () { ver(+btn.dataset.i); }; });
-  if (document.body.classList.contains('editar')) ponerEditores();
-  contar();
-}
-
-/* ---- Edición ---- */
-function ponerEditores() {
-  var b = NotasEditables.borradores(id);
-  datos.diapositivas.forEach(function (d) {
-    var caja = document.querySelector('#d' + d.n + ' .notas');
-    if (caja.querySelector('textarea')) return;
-    var ta = document.createElement('textarea');
-    ta.className = 'editor'; ta.value = b[d.n] != null ? b[d.n] : d.notas;
-    ta.setAttribute('aria-label', 'Notas de la diapositiva ' + d.n);
-    ta.oninput = function () {
-      var bb = NotasEditables.borradores(id);
-      if (ta.value === d.notas) delete bb[d.n]; else bb[d.n] = ta.value;
-      NotasEditables.guardarBorradores(id, bb);
-      document.getElementById('d' + d.n).classList.toggle('cambiada', bb[d.n] != null);
-      contar();
-    };
-    var des = document.createElement('button');
-    des.type = 'button'; des.className = 'deshacer'; des.textContent = 'Volver a la nota de Canva';
-    des.onclick = function () { ta.value = d.notas; ta.oninput(); };
-    caja.appendChild(ta); caja.appendChild(des);
+/* Si el script común no carga, las notas se pintan igual (sin candado). */
+function pintarSinCandado() {
+  fetch(id + '/notas-canva.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (n) {
+    document.querySelectorAll('[data-nota]').forEach(function (el) { el.innerHTML = notasHtml(n.notas[el.dataset.nota]); });
+  }).catch(function () {
+    document.querySelectorAll('[data-nota]').forEach(function (el) { el.innerHTML = '<p class="sin">No se pudieron cargar las notas. Recarga la página.</p>'; });
   });
 }
-function quitarEditores() { document.querySelectorAll('.notas textarea, .notas .deshacer').forEach(function (x) { x.remove(); }); }
-
-function cambios() {
-  var b = NotasEditables.borradores(id);
-  return datos.diapositivas.filter(function (d) { return b[d.n] != null && b[d.n] !== d.notas; })
-    .map(function (d) { return { n: d.n, page_id: d.page_id, antes: d.notas, despues: b[d.n] }; });
-}
-function contar() {
-  var n = datos ? cambios().length : 0;
-  document.getElementById('cuenta').textContent = n ? (n === 1 ? '1 nota cambiada' : n + ' notas cambiadas') : 'Sin cambios';
-  document.getElementById('enviar').disabled = !n;
-}
-function aviso(t) {
-  var a = document.getElementById('aviso'); a.textContent = t; a.classList.add('ver-aviso');
-  clearTimeout(aviso.t); aviso.t = setTimeout(function () { a.classList.remove('ver-aviso'); }, 9000);
-}
-function modoEditar(si) {
-  document.body.classList.toggle('editar', si);
-  document.getElementById('candado').textContent = si ? '🔓 Editando' : '🔒 Editar notas';
-  if (si) { ponerEditores(); document.querySelectorAll('.diapo details').forEach(function (x) { x.open = true; }); }
-  else { quitarEditores(); pintar(); }
-}
-
-document.getElementById('candado').onclick = function () {
-  if (document.body.classList.contains('editar')) return;
-  if (NotasEditables.clave()) return modoEditar(true);
-  var dlg = document.getElementById('dlg-clave'); document.getElementById('clave').value = ''; dlg.showModal();
-};
-document.getElementById('clave-no').onclick = function () { document.getElementById('dlg-clave').close(); };
-document.getElementById('form-clave').onsubmit = function () {
-  var c = document.getElementById('clave').value.trim();
-  if (c) { NotasEditables.abrir(c); modoEditar(true); }
-};
-document.getElementById('cerrar-edicion').onclick = function () { modoEditar(false); };
-document.getElementById('enviar').onclick = function () {
-  var btn = this, lista = cambios(); if (!lista.length) return;
-  btn.disabled = true; btn.textContent = 'Enviando…';
-  NotasEditables.enviar({ id: id, canva: datos.canva, pagina: 'eventos/' + id, cambios: lista }).then(function (r) {
-    btn.textContent = 'Enviar cambios';
-    if (r.estado === 'clave') { NotasEditables.cerrar(); modoEditar(false); }
-    if (r.estado === 'enviado') {
-      lista.forEach(function (c) { datos.diapositivas.forEach(function (d) { if (d.n === c.n) d.notas = c.despues; }); });
-      NotasEditables.guardarBorradores(id, {});
-      quitarEditores(); pintar(); modoEditar(true);
-    }
-    aviso(r.mensaje); contar();
-  });
-};
 
 /* ---- Ver en grande ---- */
 var i = 0, g = document.getElementById('grande'), gi = g.querySelector('img');
@@ -157,14 +71,23 @@ Promise.all([
   fetch('eventos.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }),
   fetch(id + '/diapositivas.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
 ]).then(function (res) {
-  evento = res[0].eventos.filter(function (e) { return e.id === id; })[0];
-  datos = res[1];
+  var evento = res[0].eventos.filter(function (e) { return e.id === id; })[0], datos = res[1];
   if (!evento) throw 0;
   document.title = evento.titulo + ' · Launch party';
   document.getElementById('titulo').textContent = evento.titulo;
-  imgs = datos.diapositivas.map(function (d) { return base() + d.imagen; });
-  pintar();
-  if (NotasEditables.clave()) modoEditar(true);
+  imgs = datos.diapositivas.map(function (d) { return id + '/' + d.imagen; });
+  document.getElementById('diapos').innerHTML = datos.diapositivas.map(function (d, k) {
+    return '<article class="diapo" id="d' + d.n + '">' +
+      '<button class="ver" data-i="' + k + '" type="button" aria-label="Ver la diapositiva ' + d.n + ' en grande"><img src="' + esc(imgs[k]) + '" alt="Diapositiva ' + d.n + ': ' + esc(d.titulo) + '" loading="' + (k < 2 ? 'eager' : 'lazy') + '" width="1600" height="900"></button>' +
+      '<details><summary><span class="num">' + d.n + '</span> ' + esc(d.titulo) + ' <span class="flecha">Notas</span></summary>' +
+      '<div class="notas" data-nota="' + d.n + '"><p class="sin">Cargando notas…</p></div></details></article>';
+  }).join('');
+  document.querySelectorAll('.ver').forEach(function (b) { b.onclick = function () { ver(+b.dataset.i); }; });
+  var s = document.createElement('script');
+  s.src = '../notas-canva/notas-canva.js';
+  s.dataset.ruta = 'eventos/' + id + '/notas-canva.json';
+  s.onerror = pintarSinCandado;
+  document.body.appendChild(s);
 }).catch(function () {
   document.getElementById('titulo').textContent = 'Evento no encontrado';
   document.getElementById('diapos').innerHTML = '<p class="cargando"><a href="./">Ver todos los eventos</a></p>';
