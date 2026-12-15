@@ -1,4 +1,112 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Bienvenida · Tus primeros 30 días</title>
-<style>body{margin:0;background:#2B0F1A;color:#FBF7F1;font:17px/1.5 system-ui,sans-serif}header{max-width:960px;margin:0 auto;padding:32px 16px 8px}h1{font:400 clamp(28px,5vw,42px)/1.1 Georgia,serif;margin:0 0 6px}header p{margin:0;color:#D9B8A0}main{max-width:960px;margin:0 auto;padding:16px}img{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 18px;box-shadow:0 10px 30px #0005}</style></head><body>
-<header><h1>Bienvenida: tus primeros 30 días</h1><p>Llamada de bienvenida de socias · diapositivas</p></header><main><img src="01.jpg" alt="Diapositiva 1" loading="lazy"><img src="02.jpg" alt="Diapositiva 2" loading="lazy"><img src="03.jpg" alt="Diapositiva 3" loading="lazy"><img src="04.jpg" alt="Diapositiva 4" loading="lazy"><img src="05.jpg" alt="Diapositiva 5" loading="lazy"><img src="06.jpg" alt="Diapositiva 6" loading="lazy"><img src="07.jpg" alt="Diapositiva 7" loading="lazy"><img src="08.jpg" alt="Diapositiva 8" loading="lazy"><img src="09.jpg" alt="Diapositiva 9" loading="lazy"><img src="10.jpg" alt="Diapositiva 10" loading="lazy"><img src="11.jpg" alt="Diapositiva 11" loading="lazy"><img src="12.jpg" alt="Diapositiva 12" loading="lazy"><img src="13.jpg" alt="Diapositiva 13" loading="lazy"></main></body></html>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bienvenida: tus primeros 30 días</title>
+<style>
+:root{--vino:#5a1f33;--vino2:#4a1829;--crema:#f7efe3;--oro:#c9a45c;--tinta:#2b1a20}
+*{box-sizing:border-box}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:var(--vino);color:var(--crema);padding:22px 18px 18px}
+header h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.6rem}
+header p{margin:6px 0 0;color:var(--oro);font-size:.95rem}
+main{max-width:900px;margin:0 auto;padding:14px 12px 40px;display:grid;gap:16px}
+.diapo{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(90,31,51,.12)}
+.ver{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.ver img{display:block;width:100%;height:auto}
+details{border-top:3px solid var(--oro)}
+summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:600;color:var(--vino);display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+.num{background:var(--vino);color:var(--crema);border-radius:999px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem}
+.flecha{margin-left:auto;font-size:.8rem;color:var(--vino);background:var(--crema);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.flecha::after{content:" ▾"}
+details[open] .flecha::after{content:" ▴"}
+.notas{padding:2px 16px 14px;line-height:1.5;font-size:.97rem}
+.notas ul{padding-left:20px;margin:6px 0}
+.notas li{margin:4px 0}
+.sin{color:#7a5a64;font-style:italic}
+#grande{position:fixed;inset:0;background:rgba(43,26,32,.96);display:none;align-items:center;justify-content:center;z-index:9;flex-direction:column}
+#grande.abierta{display:flex}
+#grande img{max-width:100vw;max-height:86vh;object-fit:contain}
+#grande .barra{display:flex;gap:10px;margin-top:10px}
+#grande button{background:var(--oro);color:var(--vino2);border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:1rem}
+</style></head><body>
+<header><h1>Bienvenida: tus primeros 30 días</h1><p>Llamada de bienvenida de socias · toca una diapositiva para verla en grande · abre «Notas» para saber qué decir</p></header>
+<main>
+<article class="diapo">
+<button class="ver" data-i="0" aria-label="Ver la diapositiva 1 en grande"><img src="01.jpg" alt="Diapositiva 1: Bienvenida" loading="eager"></button>
+<details><summary><span class="num">1</span> Bienvenida <span class="flecha">Notas</span></summary><div class="notas"><p class="sin">Esta diapositiva no está en Canva: no tiene notas.</p></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="1" aria-label="Ver la diapositiva 2 en grande"><img src="n1.jpg" alt="Diapositiva 2: ¡Felicidades! Tomaste la decisión correcta" loading="eager"></button>
+<details><summary><span class="num">2</span> ¡Felicidades! Tomaste la decisión correcta <span class="flecha">Notas</span></summary><div class="notas"><p>Felicidades (tono cálido, antes de cualquier estrategia)</p><ul><li>Felicidades por unirte. De verdad, nos alegra muchísimo tenerte aquí.</li><li>Es normal que ahora mismo pienses «¿habré hecho una buena elección?». Le pasa a casi todas las que entran. Quiero que escuches esto: tomaste la decisión correcta.</li><li>Nos va a ir genial juntos, y nosotros te vamos a ayudar a que así sea. No estás sola: tienes un equipo, un sistema y a nosotros acompañándote.</li><li>Nos gusta ver al equipo como una familia. Solo por estar aquí ya eres parte de la minoría que se atreve a construir algo propio. Cualquier duda o problema, nos lo traes: no te vamos a juzgar, te vamos a apoyar.</li><li>Pasa a la siguiente: antes de hablar de estrategia, queremos conocerte.</li></ul></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="2" aria-label="Ver la diapositiva 3 en grande"><img src="n2.jpg" alt="Diapositiva 3: Para ayudarte mejor, quiero conocerte" loading="lazy"></button>
+<details><summary><span class="num">3</span> Para ayudarte mejor, quiero conocerte <span class="flecha">Notas</span></summary><div class="notas"><p>Conocerla (las preguntas NO van en pantalla: hazlas tú, como conversación)</p><p>Abre con: «Para nosotros poder ayudarte mejor, necesito saber más de ti».</p><p>Pregunta una a una, escucha y anota lo que diga. Repregunta cuando algo te llame la atención.</p><p>1. ¿Qué quieres lograr realmente en este negocio?</p><p>2. ¿Por qué es importante para ti?</p><p>3. ¿Cómo te visualizas de aquí a seis meses?</p><p>4. ¿Cuánto tiempo estás dispuesta a dedicarle?</p><p>5. ¿Qué habilidades necesitas desarrollar?</p><p>6. ¿Quieres aprender a liderar un equipo?</p><p>7. ¿Qué esperas de mí como mentor?</p><p>8. ¿Qué compromiso estás dispuesta a asumir contigo misma?</p><p>Cierra con: «Gracias por contarme todo esto. Con esto ya sé cómo acompañarte». Pasa a lo que aporta cada uno.</p></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="3" aria-label="Ver la diapositiva 4 en grande"><img src="n3.jpg" alt="Diapositiva 4: Lo que aporta cada uno" loading="lazy"></button>
+<details><summary><span class="num">4</span> Lo que aporta cada uno <span class="flecha">Notas</span></summary><div class="notas"><p>Lo que aporta cada uno</p><ul><li>Esto es un trabajo en equipo y cada uno pone su parte.</li><li>Nosotros ponemos la estrategia, las herramientas, el conocimiento, la experiencia, la mentoría y el acompañamiento. No vas a estar sola en ningún momento.</li><li>Tú pones el deseo, la disciplina, el compromiso, la iniciativa, la responsabilidad y la acción. Eso nadie lo puede hacer por ti.</li><li>Cuando las dos partes se juntan, los resultados llegan.</li><li>Conéctalo con lo que te contó en las preguntas (su porqué, su tiempo, su compromiso).</li><li>Pasa al plan: «Ahora sí, te muestro tu plan para tus primeros 30 días».</li></ul></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="4" aria-label="Ver la diapositiva 5 en grande"><img src="02.jpg" alt="Diapositiva 5: Tu plan para tus primeros 30 días" loading="lazy"></button>
+<details><summary><span class="num">5</span> Tu plan para tus primeros 30 días <span class="flecha">Notas</span></summary><div class="notas"><ul><li>Bienvenida a la familia</li><li>Nos gusta ver a nuestro equipo como una familia. Solo por estar aqui ya perteneces a una minoria que son las personas que se atreven a construir algo propio y queremos que a medida que vayamos trabajando juntos y vayamos teniendo mas confianza tu tambien nos empieces a ver como la familia a la que le puedes traer cualquier problema que tengas y sepas que nosotros no te vamos a juzgar, no te vamos a criticar, te vamos a apoyar y ayudar con todo lo que podamos.</li><li>Explica el plan</li></ul></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="5" aria-label="Ver la diapositiva 6 en grande"><img src="03.jpg" alt="Diapositiva 6: Tus 3 círculos: empieza por el centro" loading="lazy"></button>
+<details><summary><span class="num">6</span> Tus 3 círculos: empieza por el centro <span class="flecha">Notas</span></summary><div class="notas"><p>Hay tres círculos: el lejano (seguidores y desconocidos), el intermedio (conocidos y quien interactúa con su contenido) y el cercano (su lista FRANC). El primer mes se trabaja de adentro hacia afuera: el círculo cercano es el primer objetivo porque ya confía en ella y es quien va a su Launch Party.</p></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="6" aria-label="Ver la diapositiva 7 en grande"><img src="04.jpg" alt="Diapositiva 7: Paso 1 · Unboxing" loading="lazy"></button>
+<details><summary><span class="num">7</span> Paso 1 · Unboxing <span class="flecha">Notas</span></summary><div class="notas"><p>Lo primero es que ella misma consuma los productos. El unboxing se graba cuando llega el kit y se comparte en redes y en persona. Esto es lo que abre las conversaciones con su círculo.</p></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="7" aria-label="Ver la diapositiva 8 en grande"><img src="05.jpg" alt="Diapositiva 8: Paso 2 · Ganas de tus ventas y de las de tu equipo" loading="lazy"></button>
+<details><summary><span class="num">8</span> Paso 2 · Ganas de tus ventas y de las de tu equipo <span class="flecha">Notas</span></summary><div class="notas"><p class="sin">Esta diapositiva no está en Canva: no tiene notas.</p></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="8" aria-label="Ver la diapositiva 9 en grande"><img src="06.jpg" alt="Diapositiva 9: Paso 3 · Launch Party" loading="lazy"></button>
+<details><summary><span class="num">9</span> Paso 3 · Launch Party <span class="flecha">Notas</span></summary><div class="notas"><p>Le preguntamos qué tema le gustaría. Nosotros damos la clase online y hacemos el flyer; ella comparte el flyer e invita. Si quiere, también puede hacer un café en persona, pero el online se hace siempre.</p></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="9" aria-label="Ver la diapositiva 10 en grande"><img src="07.jpg" alt="Diapositiva 10: Tu lista FRANC" loading="lazy"></button>
+<details><summary><span class="num">10</span> Tu lista FRANC <span class="flecha">Notas</span></summary><div class="notas"><p>La lista la llena ella después de la llamada. Son personas de confianza, no desconocidas. De aquí salen las invitadas al Launch Party.</p></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="10" aria-label="Ver la diapositiva 11 en grande"><img src="08.jpg" alt="Diapositiva 11: Cómo invitar" loading="lazy"></button>
+<details><summary><span class="num">11</span> Cómo invitar <span class="flecha">Notas</span></summary><div class="notas"><p>Es el guion del Launch Party System de la capacitación de José Luis. Nunca el flyer, el enlace y una explicación larga juntos. Y toda persona que interactúe con su contenido es una posible invitada.</p></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="11" aria-label="Ver la diapositiva 12 en grande"><img src="09.jpg" alt="Diapositiva 12: Haz el reto" loading="lazy"></button>
+<details><summary><span class="num">12</span> Haz el reto <span class="flecha">Notas</span></summary><div class="notas"><p>Si va a invitar a la gente al reto y a los productos, tiene que estar haciéndolo ella. En el reto consume los productos y se pone en forma, y eso es lo que muestra.</p></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="12" aria-label="Ver la diapositiva 13 en grande"><img src="10.jpg" alt="Diapositiva 13: Paso 4 · ¿Qué hago mañana al despertar?" loading="lazy"></button>
+<details><summary><span class="num">13</span> Paso 4 · ¿Qué hago mañana al despertar? <span class="flecha">Notas</span></summary><div class="notas"><p>Esto es lo que tiene que tener claro cada mañana: consumir, hacer el reto, mostrarlo e invitar. Mientras tanto el equipo prepara el Launch Party. Las ganancias salen de juntar todo esto.</p></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="13" aria-label="Ver la diapositiva 14 en grande"><img src="11.jpg" alt="Diapositiva 14: Tu camino a $1,000 al mes" loading="lazy"></button>
+<details><summary><span class="num">14</span> Tu camino a $1,000 al mes <span class="flecha">Notas</span></summary><div class="notas"><p>Caso 2: cada socia directa trae a 2 más de 200 VP. Con 11 socias directas se llega a $1,000 sin vender kits (antes hacían falta 25). Desde 8 socias ya está en el 25%.</p></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="14" aria-label="Ver la diapositiva 15 en grande"><img src="12.jpg" alt="Diapositiva 15: Tu camino a Directora · 2 socias" loading="lazy"></button>
+<details><summary><span class="num">15</span> Tu camino a Directora · 2 socias <span class="flecha">Notas</span></summary><div class="notas"><p>Cada persona con 200 VP y cada una trae a 2. Con 3 generaciones son 15 personas y 3,000 VG: se queda en el 18%. En la 4.ª generación son 31 personas y 6,200 VG: pasa los 5,000 del 25% y tiene 3,200 puntos laterales, más de los 1,500 que pide Gerente. Gerente 3 meses seguidos = Directora.</p></div></details>
+</article>
+<article class="diapo">
+<button class="ver" data-i="15" aria-label="Ver la diapositiva 16 en grande"><img src="13.jpg" alt="Diapositiva 16: Tu camino a Directora · 5 socias" loading="lazy"></button>
+<details><summary><span class="num">16</span> Tu camino a Directora · 5 socias <span class="flecha">Notas</span></summary><div class="notas"><p>Con 5 socias directas que traen a 2 cada una: en la 2.ª generación son 16 personas y 3,200 VG (18%). En la 3.ª son 36 personas y 7,200 VG: pasa los 5,000 del 25% y, como sus 5 líneas están al 15%, todo su volumen cuenta como puntos laterales. Es Gerente una generación antes que con 2 socias directas.</p></div></details>
+</article>
+</main>
+<div id="grande" role="dialog" aria-modal="true"><img alt=""><div class="barra"><button id="ant">‹</button><button id="cerrar">Cerrar</button><button id="sig">›</button></div></div>
+<script>
+const imgs=["01.jpg", "n1.jpg", "n2.jpg", "n3.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg"];let i=0;const g=document.getElementById('grande'),gi=g.querySelector('img');
+function ver(n){i=(n+imgs.length)%imgs.length;gi.src=imgs[i];gi.alt='Diapositiva '+(i+1);g.classList.add('abierta')}
+document.querySelectorAll('.ver').forEach(b=>b.onclick=()=>ver(+b.dataset.i));
+document.getElementById('cerrar').onclick=()=>g.classList.remove('abierta');
+document.getElementById('ant').onclick=e=>{e.stopPropagation();ver(i-1)};
+document.getElementById('sig').onclick=e=>{e.stopPropagation();ver(i+1)};
+g.onclick=e=>{if(e.target===g)g.classList.remove('abierta')};
+document.onkeydown=e=>{if(!g.classList.contains('abierta'))return;if(e.key==='Escape')g.classList.remove('abierta');if(e.key==='ArrowRight')ver(i+1);if(e.key==='ArrowLeft')ver(i-1)};
+let x0=null;g.addEventListener('touchstart',e=>x0=e.touches[0].clientX);g.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)ver(i+(dx<0?1:-1));x0=null});
+</script>
+</body></html>
