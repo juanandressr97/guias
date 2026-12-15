@@ -1,0 +1,20 @@
+{
+ "para_que": "Lista de launch parties del QR 8. Para añadir un evento: una entrada aquí y su carpeta con las diapositivas (01.jpg…) y diapositivas.json.",
+ "eventos": [
+  {
+   "id": "el-arte-de-cuidarte",
+   "titulo": "El arte de cuidarte y prosperar",
+   "frase": "Convierte tu mejor versión en tu mayor ventaja.",
+   "canva": "DAHdhlm1AxM",
+   "miniatura": "el-arte-de-cuidarte/01.jpg",
+   "de_que_va": [
+    "Evento de 32 a 35 minutos, con ejercicios y participación en el chat. Lo presentan Gaby y Juan.",
+    "Abre Gaby con su historia: las 60 libras que perdió y la frase «Como te ven, te tratan». Sigue Juan con la suya: a él lo identificaban por su profesión y a Gaby por su cuerpo.",
+    "Después, el estudio de los 129 milisegundos (la ropa cambia lo competente que parece una persona) y la segunda frase: «Como tú te ves, tú te tratas».",
+    "Ejercicio: cada asistente se califica del 1 al 10 en cuerpo, mente, corazón, ambiente y finanzas. Luego, los cinco hábitos de una persona próspera, uno por área.",
+    "Cierre: elegir el área que más lo necesita y responder cuatro preguntas; la invitación (Fit Revolution y Farmasi, y una guía con los cinco hábitos y el WhatsApp de quien invitó) y «Métete en la foto».",
+    "Las notas están escritas para diciembre: hablan de la Navidad y de las reuniones familiares."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Launch parties · Fit Revolution</title>
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header class="cab">
+  <p class="eti">Fit Revolution · Launch parties</p>
+  <h1>Nuestros eventos</h1>
+  <p class="sub">Toca un evento para ver sus diapositivas y las notas de qué decir en cada una.</p>
+</header>
+<main id="lista" class="lista"><p class="cargando">Cargando eventos…</p></main>
+<script>
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+fetch('eventos.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+  var html = d.eventos.map(function (e) {
+    var url = 'ver.html?e=' + encodeURIComponent(e.id);
+    return '<article class="evento">' +
+      '<a class="mini" href="' + url + '"><img src="' + esc(e.miniatura) + '" alt="Portada de ' + esc(e.titulo) + '" width="1600" height="900"></a>' +
+      '<div class="cuerpo">' +
+        '<h2><a href="' + url + '">' + esc(e.titulo) + '</a></h2>' +
+        (e.frase ? '<p class="frase">' + esc(e.frase) + '</p>' : '') +
+        '<details class="dqv"><summary>¿De qué va? <span class="chev"></span></summary>' +
+          e.de_que_va.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+        '</details>' +
+        '<a class="boton" href="' + url + '">Ver diapositivas y notas →</a>' +
+      '</div></article>';
+  }).join('');
+  document.getElementById('lista').innerHTML = html || '<p class="cargando">Todavía no hay eventos.</p>';
+}).catch(function () {
+  document.getElementById('lista').innerHTML = '<p class="cargando">No se pudo cargar. Revisa tu conexión y vuelve a intentarlo.</p>';
+});
+</script>
+</body></html>
