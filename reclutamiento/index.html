@@ -57,6 +57,15 @@ details.viejo{margin:6px 0 0}details.viejo summary{cursor:pointer;color:var(--su
 .pregunta{display:flex;gap:12px;align-items:flex-start}
 .pregunta .num{width:34px;height:34px;font-size:16px}
 .pregunta p{margin:2px 0 0;color:var(--suave);font-size:14.5px}
+.lenguaje{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 2px 10px rgba(90,34,52,.08);border-left:6px solid var(--vino)}
+.lenguaje h3{margin:0 0 4px;font-family:Georgia,serif;color:var(--vino);font-size:19px}
+.lenguaje .intro{margin:0 0 10px}
+.par{display:grid;gap:6px;padding:10px 0;border-top:1px solid #F0E4D6}
+.par:first-of-type{border-top:0}
+.par .dice{font-size:14.5px;color:#9A8A8F;text-decoration:line-through;text-decoration-color:rgba(154,138,143,.5)}
+.par .decir{--c:var(--vino);position:relative;background:linear-gradient(135deg,#FBF1DF,#F6E4C3);border:1px solid var(--oro);border-radius:12px;padding:10px 12px 40px;font-size:16px;font-weight:700;color:var(--vino);overflow-wrap:anywhere}
+@media(min-width:560px){.par{grid-template-columns:minmax(0,1fr) 22px minmax(0,1.3fr);align-items:center}.par .flecha{display:block}.par .decir{padding:10px 92px 10px 12px}.par .decir .copiar{bottom:auto;top:50%;transform:translateY(-50%)}}
+.par .flecha{display:none;color:var(--oro);font-weight:800;text-align:center}
 footer{color:var(--suave);font-size:12.5px;text-align:center;padding:10px 16px 30px}
 </style></head>
 <body>
@@ -98,8 +107,18 @@ footer{color:var(--suave);font-size:12.5px;text-align:center;padding:10px 16px 3
       <p class="intro">Cuatro preguntas que guían lo que compartimos cada día. Textos largos, en tono de confesión, que no se sientan como venta.</p>
       <div class="tarjeta c1"><div class="pregunta"><span class="num">1</span><div><b>¿Hacia dónde voy?</b><p>Comparte tu visión.</p></div></div></div>
       <div class="tarjeta c2"><div class="pregunta"><span class="num">2</span><div><b>¿Qué estoy haciendo para llegar?</b><p>Comparte tu proceso.</p></div></div></div>
-      <div class="tarjeta c3"><div class="pregunta"><span class="num">3</span><div><b>¿Por qué construir conmigo?</b><p>Comparte tu valor, tu conocimiento y tu sistema.</p></div></div></div>
+      <div class="tarjeta c3"><div class="pregunta"><span class="num">3</span><div><b>¿Por qué construir contigo?</b><p>Comparte tu valor, conocimiento y sistema.</p></div></div></div>
       <div class="tarjeta c4"><div class="pregunta"><span class="num">4</span><div><b>¿Cómo puedo formar parte?</b><p>Invita a tomar acción.</p></div></div></div>
+      <div class="lenguaje">
+        <h3>Lenguaje</h3>
+        <p class="intro">Lo que se dice → cómo decirlo.</p>
+        <div class="par"><span class="dice">Busco gente para mi equipo</span><span class="flecha">→</span><div class="decir">Estoy expandiendo mi organización<button class="copiar">Copiar</button></div></div>
+        <div class="par"><span class="dice">¿Quieren vender productos?</span><span class="flecha">→</span><div class="decir">¿Te interesa aprender a desarrollar un negocio?<button class="copiar">Copiar</button></div></div>
+        <div class="par"><span class="dice">¿Quién quiere entrar?</span><span class="flecha">→</span><div class="decir">Quiero conocer a mis próximos líderes<button class="copiar">Copiar</button></div></div>
+        <div class="par"><span class="dice">Necesito llegar a director</span><span class="flecha">→</span><div class="decir">Estoy construyendo mi siguiente nivel<button class="copiar">Copiar</button></div></div>
+        <div class="par"><span class="dice">Te ayudo a vender</span><span class="flecha">→</span><div class="decir">Te voy a enseñar a desarrollar habilidades comerciales<button class="copiar">Copiar</button></div></div>
+        <div class="par"><span class="dice">Tengo una oportunidad para ti</span><span class="flecha">→</span><div class="decir">Me encantaría explorar lo que podríamos construir<button class="copiar">Copiar</button></div></div>
+      </div>
       <div class="falta"><b>Falta definir</b><br>Formatos de historias (encuestas, cajas de preguntas, cuántas al día). Cuando los definamos, se agregan aquí.</div>
     </div>
   </main>
